@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porch Pop — Property Reports &amp; Home Comparison</title>
+  <style>
+    :root {
+      --navy: #0f223d;
+      --navy-light: #1a355b;
+      --navy-soft: #264875;
+      --coral: #f05d43;
+      --coral-hover: #dc4a30;
+      --coral-soft: #fff1ee;
+      --bg: #f5f7fb;
+      --white: #ffffff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --sky-soft: #f0f9ff;
+      --sky-border: #bae6fd;
+      --sky-dark: #0369a1;
+      --radius: 16px;
+      --shadow: 0 4px 20px -2px rgba(15, 34, 61, 0.08), 0 2px 6px -1px rgba(15, 34, 61, 0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--navy);
+      line-height: 1.5;
+      padding-bottom: 64px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4, p { margin: 0; }
+
+    .hidden { display: none !important; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 18px; }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow);
+    }
+    .p-3 { padding: 12px; }
+    .p-4 { padding: 16px; }
+    .p-5 { padding: 20px; }
+    .p-6 { padding: 24px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-5 { margin-top: 20px; }
+    .mt-6 { margin-top: 24px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-5 { margin-bottom: 20px; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .gap-5 { gap: 20px; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-base { font-size: 16px; }
+    .text-lg { font-size: 18px; }
+    .text-xl { font-size: 20px; }
+    .text-2xl { font-size: 24px; }
+    .text-3xl { font-size: 30px; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-coral { color: var(--coral); }
+    .text-navy { color: var(--navy); }
+    .text-emerald { color: var(--emerald-dark); }
+    .text-muted { color: var(--slate-500); }
+    .text-slate { color: var(--slate-600); }
+    .uppercase { text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      transition: background 0.15s, transform 0.1s, border-color 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-coral:hover { background: var(--coral-hover); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-soft { background: var(--bg); color: var(--navy); border: 1px solid var(--slate-200); }
+    .btn-soft:hover { background: var(--slate-200); }
+    .btn-glass { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.26); }
+    .btn-glass:hover { background: rgba(255,255,255,0.24); }
+    .btn-emerald { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid rgba(16,185,129,0.4); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    }
+    .badge-navy { background: var(--navy); color: #fff; }
+    .badge-coral { background: var(--coral-soft); color: var(--coral); border: 1px solid rgba(240,93,67,0.3); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid rgba(16,185,129,0.35); }
+    .badge-amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fde68a; }
+    .badge-slate { background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-300); }
+    .badge-sky { background: var(--sky-soft); color: var(--sky-dark); border: 1px solid var(--sky-border); }
+
+    /* Unobstructed High-Contrast Inputs */
+    .pp-label { display: block; font-size: 12px; font-weight: 700; color: var(--slate-600); margin-bottom: 5px; }
+    .pp-input, .pp-select, .pp-textarea {
+      width: 100%; min-height: 42px; padding: 8px 12px;
+      border: 1.5px solid var(--slate-300); border-radius: 12px;
+      background: #fff; color: var(--navy); font-size: 14px; font-weight: 600;
+      font-family: inherit;
+    }
+    .pp-input:focus, .pp-select:focus, .pp-textarea:focus {
+      outline: none; border-color: var(--coral); box-shadow: 0 0 0 3px rgba(240,93,67,0.18);
+    }
+    .pp-input-group {
+      display: flex; align-items: stretch; width: 100%; min-height: 42px;
+      background: #fff; border: 1.5px solid var(--slate-300); border-radius: 12px; overflow: hidden;
+    }
+    .pp-input-group:focus-within {
+      border-color: var(--coral); box-shadow: 0 0 0 3px rgba(240,93,67,0.18);
+    }
+    .pp-addon {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 11px; background: var(--slate-100); color: var(--slate-700);
+      font-size: 13px; font-weight: 800; user-select: none; flex-shrink: 0;
+    }
+    .pp-addon-l { border-right: 1.5px solid var(--slate-300); }
+    .pp-addon-r { border-left: 1.5px solid var(--slate-300); }
+    .pp-group-field {
+      flex: 1; min-width: 60px; border: none; outline: none;
+      padding: 8px 10px; font-size: 14px; font-weight: 700; color: var(--navy); background: #fff;
+    }
+
+    /* Pilot Strip */
+    .pilot-strip {
+      background: var(--navy-light); color: #fff; font-size: 12px; text-align: center;
+      padding: 7px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .pilot-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); margin-right: 6px; }
+
+    /* Inner-Page Sticky Header (Hidden on Home) */
+    #main-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--navy); color: #fff; box-shadow: 0 4px 14px rgba(15,34,61,0.22);
+    }
+    .header-inner {
+      max-width: 1260px; margin: 0 auto; padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .nav-btn {
+      padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; color: #e2e8f0;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.12); }
+    .nav-btn.active { background: var(--coral); color: #fff; }
+    .mode-switch {
+      display: inline-flex; background: rgba(255,255,255,0.12); padding: 3px;
+      border-radius: 11px; border: 1px solid rgba(255,255,255,0.22);
+    }
+    .mode-switch-light {
+      display: inline-flex; background: var(--bg); padding: 4px;
+      border-radius: 12px; border: 1px solid var(--slate-200);
+    }
+    .mode-btn {
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #cbd5e1;
+    }
+    .mode-switch-light .mode-btn { color: var(--slate-600); }
+    .mode-btn.active { background: var(--coral); color: #fff !important; box-shadow: 0 2px 8px rgba(240,93,67,0.35); }
+
+    /* Statement House Hero */
+    .hero-wrap {
+      position: relative; border-radius: 22px; overflow: hidden;
+      background: linear-gradient(135deg, #091628 0%, #0f223d 55%, #1d3c66 100%);
+      color: #fff; box-shadow: 0 14px 36px rgba(15,34,61,0.2);
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.56;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(9,22,40,0.90) 0%, rgba(15,34,61,0.78) 54%, rgba(15,34,61,0.48) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 24px 28px 28px; }
+    .hero-topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.16);
+    }
+    .brand-mark { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24); display: flex; align-items: center; justify-content: center;
+    }
+    .hero-title { font-size: clamp(28px, 4.2vw, 46px); font-weight: 800; line-height: 1.1; margin-top: 16px; }
+    .hero-sub { font-size: 15px; color: #e2e8f0; max-width: 700px; margin-top: 10px; }
+    .hero-search-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; max-width: 660px;
+    }
+    .cmd-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.16);
+    }
+    .cmd-tile {
+      text-align: left; padding: 14px; border-radius: 14px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; display: flex; align-items: flex-start; gap: 11px; transition: background 0.15s;
+    }
+    .cmd-tile:hover { background: rgba(255,255,255,0.22); }
+    .cmd-tile-coral { background: var(--coral); border-color: var(--coral); }
+    .cmd-tile-coral:hover { background: var(--coral-hover); }
+    .cmd-ico {
+      width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+    }
+
+    /* Browse Map & Gallery Layouts */
+    .browse-split { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; align-items: start; }
+    .browse-map-only, .browse-grid-only { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+    /* Interactive Midland Map */
+    .map-shell {
+      position: relative; width: 100%; height: 540px; background: #e8eff6;
+      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--slate-200);
+    }
+    .map-viewport {
+      width: 100%; height: 100%; transform-origin: center center; transition: transform 0.2s ease;
+      position: relative;
+    }
+    .map-controls {
+      position: absolute; top: 12px; right: 12px; z-index: 15; display: flex; flex-direction: column; gap: 6px;
+    }
+    .map-ctrl-btn {
+      width: 34px; height: 34px; border-radius: 10px; background: #fff; color: var(--navy);
+      font-weight: 800; font-size: 15px; border: 1px solid var(--slate-300); box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .map-ctrl-btn:hover { background: var(--navy); color: #fff; }
+    .map-legend {
+      position: absolute; bottom: 12px; left: 12px; z-index: 15;
+      background: rgba(255,255,255,0.95); padding: 6px 12px; border-radius: 10px;
+      border: 1px solid var(--slate-200); font-size: 11px; font-weight: 700; display: flex; gap: 10px;
+    }
+    .map-pin {
+      position: absolute; transform: translate(-50%, -50%); z-index: 10;
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #fff;
+      border: 2px solid #fff; box-shadow: 0 4px 12px rgba(15,34,61,0.35); white-space: nowrap;
+      transition: transform 0.15s;
+    }
+    .map-pin:hover, .map-pin.active { transform: translate(-50%, -50%) scale(1.14); z-index: 20; box-shadow: 0 0 0 4px rgba(240,93,67,0.45); }
+    .pin-house { background: var(--navy); }
+    .pin-land { background: var(--emerald-dark); }
+    .pin-dev { background: var(--coral); font-size: 11px; padding: 4px 8px; }
+    .map-popup {
+      position: absolute; bottom: 14px; right: 14px; z-index: 25; width: 276px; max-width: calc(100% - 28px);
+      background: #fff; border-radius: 14px; border: 1px solid var(--slate-200);
+      box-shadow: 0 12px 28px rgba(15,34,61,0.24); overflow: hidden;
+    }
+    .card-highlight { border-color: var(--coral) !important; box-shadow: 0 0 0 3px rgba(240,93,67,0.25), var(--shadow) !important; }
+
+    /* Property Media */
+    .prop-media { position: relative; height: 200px; background: var(--navy); overflow: hidden; cursor: pointer; }
+    .prop-media img { width: 100%; height: 100%; object-fit: cover; }
+    .report-banner { position: relative; height: 290px; border-radius: var(--radius); overflow: hidden; background: var(--navy); }
+    .report-banner img { width: 100%; height: 100%; object-fit: cover; }
+    .report-banner-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(15,34,61,0.18) 0%, rgba(15,34,61,0.88) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; color: #fff;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .col-5 { grid-column: span 5; }
+    .col-7 { grid-column: span 7; }
+    .col-8 { grid-column: span 8; }
+    .col-4 { grid-column: span 4; }
+
+    /* Progress Bars */
+    .bar-track { width: 100%; height: 10px; border-radius: 999px; background: var(--slate-200); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Canvas Chart */
+    .chart-box {
+      position: relative; width: 100%; height: 300px; background: var(--bg);
+      border-radius: 14px; border: 1px solid var(--slate-200); padding: 8px;
+    }
+    .chart-tooltip {
+      position: absolute; pointer-events: none; z-index: 20;
+      background: var(--navy); color: #fff; font-size: 12px; padding: 10px 12px;
+      border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); min-width: 190px;
+    }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--slate-200); }
+    th { font-weight: 800; color: var(--navy); background: var(--bg); }
+
+    /* Modals & Drawer */
+    .overlay {
+      position: fixed; inset: 0; z-index: 50; background: rgba(15,34,61,0.58);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 20px; width: 100%; max-width: 680px;
+      max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(15,34,61,0.45); }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
+      width: 100%; max-width: 440px; background: #fff;
+      display: flex; flex-direction: column; box-shadow: -8px 0 30px rgba(0,0,0,0.22);
+    }
+    .typing-dots span {
+      display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--coral); margin-right: 4px; animation: bounce 1.1s infinite;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px); } }
+
+    #toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 70;
+      background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 1024px) {
+      .browse-split { grid-template-columns: 1fr; }
+      .grid-12 { grid-template-columns: 1fr; }
+      .col-5, .col-7, .col-8, .col-4 { grid-column: span 1; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .cmd-grid, .cards-grid-2, .cards-grid-3, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .hero-content { padding: 18px; }
+      .map-shell { height: 420px; }
+      .report-banner { height: 240px; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Pilot Notice -->
+  <div class="pilot-strip no-print">
+    <span class="pilot-dot"></span>
+    <strong>Porch Pop Pilot</strong> — No login required. Sample homes are clearly labeled fictional; real houses you add stay private in your browser.
+  </div>
+
+  <!-- Sticky Top Navigation Bar (HIDDEN on Home; SHOWN ONLY on Inner Pages) -->
+  <header id="main-header" class="hidden no-print">
+    <div class="header-inner">
+      <div class="flex items-center gap-2">
+        <button id="btn-back-home" class="btn btn-glass" style="padding:7px 12px;font-size:12px;">&larr; Home</button>
+        <div class="font-extrabold text-base" style="margin-left:4px;">Porch <span class="text-coral">Pop</span></div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn" data-nav="report">Property Report</button>
+        <button class="nav-btn" data-nav="compare">Compare Homes <span id="nav-cmp-badge" class="badge badge-coral" style="margin-left:4px;padding:1px 7px;">2</span></button>
+        <button class="nav-btn" data-nav="calculators">Calculators</button>
+        <button class="nav-btn" data-nav="list">List a Home</button>
+        <button class="nav-btn" data-nav="realtor">Realtor Preview</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="mode-switch">
+          <button class="mode-btn active" data-mode="homebuyer">🏠 Homebuyer View</button>
+          <button class="mode-btn" data-mode="investor">📈 Investor View</button>
+        </div>
+        <button class="btn btn-coral" data-open-assistant style="padding:7px 12px;font-size:12px;">💬 Ask Porch Pop Assistant</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden Photo File Input -->
+  <input id="photo-uploader" type="file" accept="image/*" class="hidden" />
+
+  <main class="container" style="padding-top:20px;">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home">
+      <div class="hero-wrap">
+        <img id="img-hero" class="hero-bg-img" src="8ea9b63b.jpeg" alt="Luxury modern statement house at golden hour"
+             onerror="this.style.display='none'" />
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <!-- Integrated Hero Top Bar (Sticky Nav Hidden on Home) -->
+          <div class="hero-topbar">
+            <div class="brand-mark">
+              <div class="brand-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f05d43" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xl font-extrabold" style="line-height:1.1;">Porch <span class="text-coral">Pop</span></div>
+                <div class="text-xs uppercase" style="color:#cbd5e1;font-size:10px;font-weight:700;">Realtor Property Reports</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="mode-switch">
+                <button class="mode-btn active" data-mode="homebuyer">🏠 Homebuyer View</button>
+                <button class="mode-btn" data-mode="investor">📈 Investor View</button>
+              </div>
+              <button class="btn btn-coral" data-open-assistant>💬 Ask Porch Pop Assistant</button>
+              <button class="btn btn-glass no-print" data-upload-photo="hero">📷 Change Photo</button>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <span class="badge badge-coral" style="background:rgba(240,93,67,0.22);color:#ffb4a8;border-color:rgba(240,93,67,0.5);">Built for Local Realtors, Buyers &amp; Investors</span>
+            <h1 class="hero-title">See the Real Story <span class="text-coral">Behind Every House.</span></h1>
+            <p class="hero-sub">
+              Honest property reports, live renovation math, objective local area &amp; flood clarity, and side-by-side home comparisons—with clear separation between facts, seller statements, and estimates.
+            </p>
+          </div>
+
+          <!-- Hero Live Search Bar -->
+          <div class="hero-search-row">
+            <input id="hero-search" type="text" class="pp-input" style="flex:1;min-width:220px;" placeholder="Search sample homes, street, land, or price..." />
+            <button id="hero-search-go" class="btn btn-coral">Search Map &amp; Grid</button>
+          </div>
+
+          <!-- 6-Button Command Center -->
+          <div class="cmd-grid">
+            <button class="cmd-tile" id="cmd-browse">
+              <span class="cmd-ico">🗺️</span>
+              <div>
+                <div class="font-extrabold text-sm">1. Browse Homes &amp; Map</div>
+                <div class="text-xs" style="color:#cbd5e1;margin-top:2px;">Explore Midland houses &amp; land on the interactive map.</div>
+              </div>
+            </button>
+            <button class="cmd-tile" data-nav="report">
+              <span class="cmd-ico">📋</span>
+              <div>
+                <div class="font-extrabold text-sm">2. Open Full Property Report</div>
+                <div class="text-xs" style="color:#cbd5e1;margin-top:2px;">8-card area audit, lifespan bars &amp; live candles.</div>
+              </div>
+            </button>
+            <button class="cmd-tile" data-nav="compare">
+              <span class="cmd-ico">⚖️</span>
+              <div>
+                <div class="font-extrabold text-sm">3. Compare Homes <span id="hero-cmp-badge" class="badge badge-coral" style="margin-left:4px;">2</span></div>
+                <div class="text-xs" style="color:#cbd5e1;margin-top:2px;">Clear BETTER / WORSE / EVEN verdicts for up to 3 homes.</div>
+              </div>
+            </button>
+            <button class="cmd-tile" data-nav="calculators">
+              <span class="cmd-ico">🧮</span>
+              <div>
+                <div class="font-extrabold text-sm">4. Budget &amp; ROI Calculators</div>
+                <div class="text-xs" style="color:#cbd5e1;margin-top:2px;">15-input buyer budget &amp; rental return modeling.</div>
+              </div>
+            </button>
+            <button class="cmd-tile" data-nav="list">
+              <span class="cmd-ico">✍️</span>
+              <div>
+                <div class="font-extrabold text-sm">5. List a Home (3 Steps)</div>
+                <div class="text-xs" style="color:#cbd5e1;margin-top:2px;">Private listing intake with auto $/sq ft &amp; age.</div>
+              </div>
+            </button>
+            <button class="cmd-tile cmd-tile-coral" id="cmd-quick-add">
+              <span class="cmd-ico">+</span>
+              <div>
+                <div class="font-extrabold text-sm">6. + Quick-Add Real House</div>
+                <div class="text-xs" style="color:rgba(255,255,255,0.92);margin-top:2px;">Privately add a real house &amp; drop its pin on the map.</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Browse Map & Property Gallery Section -->
+      <div id="browse-section" class="mt-6">
+        <div class="card p-5 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase text-coral">Interactive Midland House &amp; Land Map</div>
+              <h2 class="text-2xl font-extrabold text-navy mt-1">Browse Sample Homes &amp; Private Test Houses</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button class="btn btn-navy" data-bview="split">Split View</button>
+              <button class="btn btn-soft" data-bview="map">Map Only</button>
+              <button class="btn btn-soft" data-bview="grid">Grid Only</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 mt-4" style="padding-top:14px;border-top:1px solid var(--slate-200);">
+            <input id="search-input" type="text" class="pp-input" style="max-width:260px;" placeholder="Filter by street, type, price..." />
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-navy" data-type-filter="all" style="padding:8px 12px;">All</button>
+              <button class="btn btn-soft" data-type-filter="House" style="padding:8px 12px;">🏠 Houses</button>
+              <button class="btn btn-soft" data-type-filter="Vacant Land" style="padding:8px 12px;">🌿 Vacant Land</button>
+            </div>
+            <select id="max-price-select" class="pp-select" style="width:auto;">
+              <option value="99999999">Max Price: Any</option>
+              <option value="150000">Under $150,000</option>
+              <option value="275000">Under $275,000</option>
+              <option value="350000">Under $350,000</option>
+            </select>
+            <div class="flex flex-wrap items-center gap-2" style="margin-left:auto;">
+              <span class="text-xs font-extrabold uppercase text-muted">Layers:</span>
+              <button class="btn btn-navy" data-layer="houses" style="padding:6px 10px;font-size:12px;">Houses</button>
+              <button class="btn btn-emerald" data-layer="land" style="padding:6px 10px;font-size:12px;">Vacant Land</button>
+              <button class="btn btn-soft" data-layer="dev" style="padding:6px 10px;font-size:12px;">Nearby Dev</button>
+            </div>
+          </div>
+          <div id="gallery-status" class="text-xs font-bold text-muted mt-3">Showing 3 properties</div>
+        </div>
+
+        <div id="browse-container" class="browse-split">
+          <!-- Interactive Midland SVG Map -->
+          <div id="map-col">
+            <div class="map-shell">
+              <div class="map-controls">
+                <button class="map-ctrl-btn" id="map-zoom-in" title="Zoom In">+</button>
+                <button class="map-ctrl-btn" id="map-zoom-out" title="Zoom Out">&minus;</button>
+                <button class="map-ctrl-btn" id="map-zoom-reset" title="Reset Map" style="font-size:11px;">1x</button>
+              </div>
+              <div class="map-legend">
+                <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--navy);margin-right:4px;"></span>House</span>
+                <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--emerald-dark);margin-right:4px;"></span>Vacant Land</span>
+                <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--coral);margin-right:4px;"></span>Illustrative Dev</span>
+              </div>
+
+              <div id="map-viewport" class="map-viewport">
+                <svg viewBox="0 0 600 540" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+                  <rect width="600" height="540" fill="#e8eff6"/>
+                  <!-- Parks -->
+                  <rect x="92" y="135" width="78" height="54" rx="10" fill="#d1fae5"/>
+                  <rect x="362" y="95" width="82" height="50" rx="10" fill="#d1fae5"/>
+                  <rect x="242" y="340" width="90" height="56" rx="10" fill="#d1fae5"/>
+                  <!-- Secondary Grid -->
+                  <g stroke="#ffffff" stroke-width="3" opacity="0.78">
+                    <line x1="0" y1="110" x2="600" y2="110"/>
+                    <line x1="0" y1="225" x2="600" y2="225"/>
+                    <line x1="0" y1="340" x2="600" y2="340"/>
+                    <line x1="150" y1="0" x2="150" y2="540"/>
+                    <line x1="300" y1="0" x2="300" y2="540"/>
+                    <line x1="450" y1="0" x2="450" y2="540"/>
+                  </g>
+                  <!-- Midland Major Arteries -->
+                  <path d="M 65 295 Q 110 85 310 75 Q 505 80 538 285" fill="none" stroke="#ffffff" stroke-width="9"/>
+                  <path d="M 65 295 Q 110 85 310 75 Q 505 80 538 285" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+                  <path d="M 0 265 L 285 265 L 600 225" fill="none" stroke="#ffffff" stroke-width="8"/>
+                  <path d="M 0 448 L 600 422" fill="none" stroke="#ffffff" stroke-width="10"/>
+                  <path d="M 0 448 L 600 422" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+                  <line x1="215" y1="0" x2="215" y2="540" stroke="#ffffff" stroke-width="7"/>
+                  <line x1="392" y1="0" x2="392" y2="540" stroke="#ffffff" stroke-width="7"/>
+                  <g fill="#475569" font-size="11" font-weight="700" font-family="sans-serif">
+                    <text x="272" y="66">Loop 250</text>
+                    <text x="16" y="257">Hwy 191</text>
+                    <text x="480" y="212">Wadley Ave</text>
+                    <text x="224" y="512">Midkiff Rd</text>
+                    <text x="402" y="512">Big Spring St</text>
+                    <text x="256" y="466" fill="#92400e">Interstate 20 (I-20)</text>
+                  </g>
+                  <g fill="#94a3b8" font-size="10" font-weight="800" font-family="sans-serif">
+                    <text x="24" y="34">NW MIDLAND</text>
+                    <text x="494" y="34">NE MIDLAND</text>
+                    <text x="252" y="288">CENTRAL MIDLAND</text>
+                    <text x="24" y="520">SW MIDLAND</text>
+                    <text x="494" y="520">SE MIDLAND</text>
+                  </g>
+                </svg>
+                <div id="map-pins-layer"></div>
+              </div>
+              <div id="map-popup" class="map-popup hidden"></div>
+            </div>
+          </div>
+
+          <!-- Property Cards Grid -->
+          <div id="grid-col">
+            <div id="gallery-grid" class="cards-grid-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: PROPERTY REPORT ==================== -->
+    <section id="page-report" class="hidden">
+      <div class="card p-4 mb-4 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="report-select" class="text-xs font-extrabold uppercase text-muted">Property:</label>
+            <select id="report-select" class="pp-select" style="width:auto;min-height:36px;padding:6px 10px;"></select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="btn btn-soft" style="padding:7px 12px;font-size:12px;">
+              <input id="cobrand-check" type="checkbox" style="margin-right:4px;" /> Realtor Co-Branding Preview
+            </label>
+            <button id="report-cmp-btn" class="btn btn-soft">+ Add to Compare</button>
+            <button onclick="window.print()" class="btn btn-coral">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Realtor Co-Branding Header -->
+      <div id="cobrand-banner" class="card p-5 mb-4 hidden" style="background:var(--navy);color:#fff;">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div style="width:46px;height:46px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;font-weight:800;">JE</div>
+            <div>
+              <div class="text-xs font-extrabold uppercase text-coral">Prepared Exclusively For You</div>
+              <div id="cb-name-out" class="text-lg font-extrabold">Jordan Ellis, REALTOR&reg;</div>
+              <div id="cb-broker-out" class="text-xs" style="color:#cbd5e1;">Permian Basin Premier Realty &bull; (432) 555-0194</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <input id="cb-name-in" class="pp-input" style="width:190px;min-height:36px;font-size:12px;" value="Jordan Ellis, REALTOR®" />
+            <input id="cb-broker-in" class="pp-input" style="width:220px;min-height:36px;font-size:12px;" value="Permian Basin Premier Realty • (432) 555-0194" />
+          </div>
+        </div>
+      </div>
+
+      <div id="report-content" class="flex flex-col gap-5"></div>
+    </section>
+
+    <!-- ==================== PAGE 3: COMPARE HOMES ==================== -->
+    <section id="page-compare" class="hidden">
+      <div class="card p-6 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-extrabold uppercase text-coral">Dedicated Side-by-Side Comparison</div>
+            <h2 class="text-2xl font-extrabold text-navy mt-1">Compare Up to 3 Properties Over a Common 4-Year Period</h2>
+            <p class="text-sm text-slate mt-1">Explicit green BETTER, coral WORSE, and slate EVEN verdicts tailored to your active mode.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <div class="mode-switch-light">
+              <button class="mode-btn active" data-mode="homebuyer">🏠 Homebuyer View</button>
+              <button class="mode-btn" data-mode="investor">📈 Investor View</button>
+            </div>
+            <button id="cmp-quick-add" class="btn btn-coral">+ Quick-Add Real House</button>
+            <button onclick="window.print()" class="btn btn-navy">Print / Save PDF</button>
+          </div>
+        </div>
+        <div id="compare-picker" class="flex flex-wrap items-center gap-2 mt-4 no-print" style="padding-top:14px;border-top:1px solid var(--slate-200);"></div>
+      </div>
+
+      <div id="compare-output" class="flex flex-col gap-5"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: CALCULATORS ==================== -->
+    <section id="page-calculators" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <div class="text-xs font-extrabold uppercase text-coral">Interactive Scenario Modeling</div>
+          <h2 class="text-2xl font-extrabold text-navy mt-1">Buyer-Budget &amp; Investment ROI Calculators</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="calc-tab-budget" class="btn btn-navy">🏠 Buyer-Budget (15 Inputs)</button>
+          <button id="calc-tab-invest" class="btn btn-soft">📈 Investment ROI</button>
+        </div>
+      </div>
+
+      <div class="card p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs font-bold text-slate">Auto-fill calculators from any sample or added property in 1 click:</span>
+        <select id="calc-load-prop" class="pp-select" style="width:auto;min-height:36px;"></select>
+      </div>
+
+      <!-- Buyer-Budget Panel (All 15 Inputs) -->
+      <div id="panel-budget" class="grid-12">
+        <div class="col-7 card p-6">
+          <h3 class="text-lg font-extrabold text-navy mb-4">Homebuyer Budget Inputs (15 Fields)</h3>
+          <div class="grid-2">
+            <div><label class="pp-label">1. Purchase Price</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-price" type="number" value="250000" class="pp-group-field" /></div></div>
+            <div><label class="pp-label">2. Down Payment</label><div class="pp-input-group"><input id="b-down" type="number" value="20" class="pp-group-field" /><span class="pp-addon pp-addon-r">%</span></div></div>
+            <div><label class="pp-label">3. Interest Rate</label><div class="pp-input-group"><input id="b-rate" type="number" step="0.05" value="6.75" class="pp-group-field" /><span class="pp-addon pp-addon-r">%</span></div></div>
+            <div><label class="pp-label">4. Loan Term</label><div class="pp-input-group"><input id="b-term" type="number" value="30" class="pp-group-field" /><span class="pp-addon pp-addon-r">yrs</span></div></div>
+            <div><label class="pp-label">5. Monthly Property Taxes</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-tax" type="number" value="375" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+            <div><label class="pp-label">6. Homeowners Insurance</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-ins" type="number" value="210" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+            <div><label class="pp-label">7. HOA / PMI Allowance</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-hoa" type="number" value="0" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+            <div><label class="pp-label">8. Maintenance Reserve</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-maint" type="number" value="200" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+            <div><label class="pp-label">9. Upfront Renovations</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-repairs" type="number" value="18000" class="pp-group-field" /></div></div>
+            <div><label class="pp-label">10. Buyer Closing Costs</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-close" type="number" value="7500" class="pp-group-field" /></div></div>
+            <div><label class="pp-label">11. Gross Annual Income</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-gross" type="number" value="95000" class="pp-group-field" /></div></div>
+            <div><label class="pp-label">12. Monthly Take-Home Pay</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-net" type="number" value="6200" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+            <div><label class="pp-label">13. Household Size</label><div class="pp-input-group"><input id="b-size" type="number" value="2" min="1" class="pp-group-field" /><span class="pp-addon pp-addon-r">ppl</span></div></div>
+            <div><label class="pp-label">14. Other Monthly Debts/Spending</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-other" type="number" value="2400" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+            <div style="grid-column:span 2;"><label class="pp-label">15. Monthly Savings Goal</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="b-save" type="number" value="600" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+          </div>
+        </div>
+        <div class="col-5 flex flex-col gap-4">
+          <div class="card p-6" style="background:var(--navy);color:#fff;">
+            <div class="text-xs font-extrabold uppercase text-coral">Total Modeled Monthly Housing</div>
+            <div id="ob-total" class="text-3xl font-extrabold mt-1">$0</div>
+            <div id="ob-status" class="mt-2"></div>
+            <div class="mt-4 flex flex-col gap-2 text-sm" style="border-top:1px solid rgba(255,255,255,0.15);padding-top:12px;">
+              <div class="flex justify-between"><span style="color:#cbd5e1;">Mortgage Principal &amp; Interest</span><strong id="ob-pi">$0</strong></div>
+              <div class="flex justify-between"><span style="color:#cbd5e1;">Taxes + Insurance</span><strong id="ob-ti">$0</strong></div>
+              <div class="flex justify-between"><span style="color:#cbd5e1;">HOA/PMI + Maintenance</span><strong id="ob-hm">$0</strong></div>
+              <div class="flex justify-between"><span style="color:#cbd5e1;">Cash Needed at Closing</span><strong id="ob-cash" class="text-coral">$0</strong></div>
+            </div>
+          </div>
+          <div class="card p-6">
+            <div class="text-xs font-extrabold uppercase text-muted">Monthly Household Cushion</div>
+            <div id="ob-cushion" class="text-3xl font-extrabold mt-1">$0</div>
+            <p class="text-xs text-muted mt-2">Leftover monthly cash after housing, other entered spending/debts, and your savings goal. Scenario estimate only — not lender approval.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Investment ROI Panel -->
+      <div id="panel-invest" class="grid-12 hidden">
+        <div class="col-7 card p-6">
+          <h3 class="text-lg font-extrabold text-navy mb-4">Investment &amp; Resale Assumptions</h3>
+          <div class="grid-2">
+            <div><label class="pp-label">Purchase Price</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="i-price" type="number" value="250000" class="pp-group-field" /></div></div>
+            <div><label class="pp-label">Down Payment</label><div class="pp-input-group"><input id="i-down" type="number" value="20" class="pp-group-field" /><span class="pp-addon pp-addon-r">%</span></div></div>
+            <div><label class="pp-label">Interest Rate</label><div class="pp-input-group"><input id="i-rate" type="number" step="0.05" value="6.75" class="pp-group-field" /><span class="pp-addon pp-addon-r">%</span></div></div>
+            <div><label class="pp-label">Upfront Repairs</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="i-repairs" type="number" value="18000" class="pp-group-field" /></div></div>
+            <div><label class="pp-label">Buyer Closing Costs</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="i-close" type="number" value="7500" class="pp-group-field" /></div></div>
+            <div><label class="pp-label">Monthly Rent</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="i-rent" type="number" value="2100" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+            <div><label class="pp-label">Vacancy Allowance</label><div class="pp-input-group"><input id="i-vac" type="number" value="5" class="pp-group-field" /><span class="pp-addon pp-addon-r">%</span></div></div>
+            <div><label class="pp-label">Monthly Landlord Costs</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="i-other" type="number" value="580" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+            <div><label class="pp-label">Annual Appreciation</label><div class="pp-input-group"><input id="i-app" type="number" step="0.5" value="3.5" class="pp-group-field" /><span class="pp-addon pp-addon-r">%</span></div></div>
+            <div><label class="pp-label">Holding Period</label><div class="pp-input-group"><input id="i-years" type="number" value="5" min="1" max="30" class="pp-group-field" /><span class="pp-addon pp-addon-r">yrs</span></div></div>
+            <div style="grid-column:span 2;"><label class="pp-label">Selling Costs at Exit</label><div class="pp-input-group"><input id="i-sell" type="number" value="6" class="pp-group-field" /><span class="pp-addon pp-addon-r">%</span></div></div>
+          </div>
+        </div>
+        <div class="col-5 card p-6" style="background:var(--navy);color:#fff;">
+          <div class="text-xs font-extrabold uppercase text-coral">Modeled Investment Star Grade</div>
+          <div id="oi-stars" class="mt-2"></div>
+          <div class="mt-4 flex flex-col gap-2 text-sm" style="border-top:1px solid rgba(255,255,255,0.15);padding-top:12px;">
+            <div class="flex justify-between"><span style="color:#cbd5e1;">Cash Invested Upfront</span><strong id="oi-cash">$0</strong></div>
+            <div class="flex justify-between"><span style="color:#cbd5e1;">Initial Monthly Cash Flow</span><strong id="oi-cf">$0</strong></div>
+            <div class="flex justify-between"><span style="color:#cbd5e1;">Remaining Mortgage</span><strong id="oi-bal">$0</strong></div>
+            <div class="flex justify-between"><span style="color:#cbd5e1;">Assumed Sale Price</span><strong id="oi-sale">$0</strong></div>
+            <div class="flex justify-between"><span style="color:#cbd5e1;">Net Sale Proceeds</span><strong id="oi-netsale">$0</strong></div>
+            <div class="flex justify-between"><span style="color:#cbd5e1;">Modeled Pre-Tax Gain/Loss</span><strong id="oi-gain" class="text-coral">$0</strong></div>
+            <div class="flex justify-between"><span style="color:#cbd5e1;">Avg. Annual Return</span><strong id="oi-aar">0%</strong></div>
+            <div class="flex justify-between"><span style="color:#cbd5e1;">Rent-Only Payback</span><strong id="oi-payback">N/A</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: LIST A HOME (3-STEP WIZARD) ==================== -->
+    <section id="page-list" class="hidden">
+      <div class="card p-6" style="max-width:840px;">
+        <div class="text-xs font-extrabold uppercase text-coral">3-Step Listing Intake Wizard</div>
+        <h2 class="text-2xl font-extrabold text-navy mt-1">List a Home Privately in 3 Simple Steps</h2>
+        <div class="flex flex-wrap gap-2 mt-4 mb-4">
+          <span id="lpill-1" class="badge badge-navy" style="padding:7px 14px;">1. Home Basics</span>
+          <span id="lpill-2" class="badge badge-slate" style="padding:7px 14px;">2. Condition &amp; Repairs</span>
+          <span id="lpill-3" class="badge badge-slate" style="padding:7px 14px;">3. Review &amp; Save</span>
+        </div>
+
+        <div id="lstep-1">
+          <div class="grid-2">
+            <div style="grid-column:span 2;"><label class="pp-label">Property Address or Nickname *</label><input id="lf-addr" class="pp-input" placeholder="e.g. 210 Cedar Lane" /></div>
+            <div><label class="pp-label">Asking Price *</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="lf-price" type="number" class="pp-group-field" placeholder="285000" /></div></div>
+            <div><label class="pp-label">Property Type</label><select id="lf-type" class="pp-select"><option>House</option><option>Vacant Land</option></select></div>
+            <div><label class="pp-label">Beds</label><input id="lf-beds" type="number" value="3" class="pp-input" /></div>
+            <div><label class="pp-label">Baths</label><input id="lf-baths" type="number" step="0.5" value="2" class="pp-input" /></div>
+            <div><label class="pp-label">Living / Lot Sq Ft</label><div class="pp-input-group"><input id="lf-sqft" type="number" class="pp-group-field" placeholder="1950" /><span class="pp-addon pp-addon-r">sq ft</span></div></div>
+            <div><label class="pp-label">Year Built</label><input id="lf-year" type="number" class="pp-input" placeholder="2010" /></div>
+            <div style="grid-column:span 2;"><label class="pp-label">Square-Footage Source</label><select id="lf-sqft-src" class="pp-select"><option>Appraisal District (MCAD)</option><option>Seller Estimate</option><option>Previous Appraisal</option><option>Builder Floorplan</option></select></div>
+          </div>
+          <div class="card p-4 mt-4 flex flex-wrap gap-5" style="background:var(--bg);box-shadow:none;">
+            <span class="text-sm font-bold">Auto Price / Sq Ft: <strong id="lf-ppsf" class="text-coral">&mdash;</strong></span>
+            <span class="text-sm font-bold">Approx. Age: <strong id="lf-age" class="text-coral">&mdash;</strong></span>
+          </div>
+          <div class="flex justify-between mt-4">
+            <span></span>
+            <button id="lf-next-2" class="btn btn-coral">Next: Condition &amp; Repairs &rarr;</button>
+          </div>
+        </div>
+
+        <div id="lstep-2" class="hidden">
+          <div class="grid-2">
+            <div><label class="pp-label">Roof Replaced Year</label><input id="lf-roof" type="number" class="pp-input" placeholder="e.g. 2021" /></div>
+            <div><label class="pp-label">HVAC Installed Year</label><input id="lf-hvac" type="number" class="pp-input" placeholder="e.g. 2020" /></div>
+            <div><label class="pp-label">Estimated Repairs</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="lf-repairs" type="number" value="8000" class="pp-group-field" /></div></div>
+            <div><label class="pp-label">Estimated Monthly Rent</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="lf-rent" type="number" value="2200" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+            <div style="grid-column:span 2;"><label class="pp-label">Seller-Reported Condition &amp; Description</label><textarea id="lf-desc" rows="4" class="pp-textarea" placeholder="Recent roof/HVAC work, known repairs, or neighborhood notes..."></textarea></div>
+          </div>
+          <div class="flex justify-between mt-4">
+            <button id="lf-back-1" class="btn btn-soft">&larr; Back</button>
+            <button id="lf-next-3" class="btn btn-coral">Next: Review &rarr;</button>
+          </div>
+        </div>
+
+        <div id="lstep-3" class="hidden">
+          <div id="lf-summary" class="card p-4 mb-4 text-sm" style="background:var(--bg);box-shadow:none;"></div>
+          <label class="flex items-start gap-2 text-sm mb-4" style="cursor:pointer;">
+            <input id="lf-auth" type="checkbox" style="margin-top:3px;" />
+            <span>I confirm I have authority to save this property for private pilot testing. (Saved privately in this browser — public publishing is paused.)</span>
+          </label>
+          <div class="flex justify-between">
+            <button id="lf-back-2" class="btn btn-soft">&larr; Back</button>
+            <button id="lf-submit" class="btn btn-navy">Save Private Listing &amp; Open Report</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Private Drafts -->
+      <div class="card p-6 mt-5" style="max-width:840px;">
+        <h3 class="text-lg font-extrabold text-navy mb-3">Your Saved Private Homes (Local Browser Only)</h3>
+        <div id="saved-drafts-list" class="flex flex-col gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: REALTOR PREVIEW ==================== -->
+    <section id="page-realtor" class="hidden">
+      <div class="grid-12">
+        <div class="col-5 card p-6">
+          <div class="text-xs font-extrabold uppercase text-coral">Customize Your Agent Preview</div>
+          <h2 class="text-xl font-extrabold text-navy mt-1 mb-4">Realtor Website Embed Settings</h2>
+          <div class="flex flex-col gap-3">
+            <div><label class="pp-label">Agent Name</label><input id="rp-name" class="pp-input" value="Jordan Ellis, REALTOR®" /></div>
+            <div><label class="pp-label">Brokerage Name</label><input id="rp-broker" class="pp-input" value="Permian Basin Premier Realty" /></div>
+            <div><label class="pp-label">Phone &amp; Email</label><input id="rp-contact" class="pp-input" value="(432) 555-0194 • jordan@pbpremier.example" /></div>
+          </div>
+          <div class="card p-4 mt-5" style="background:var(--bg);box-shadow:none;">
+            <div class="text-xs font-extrabold uppercase text-navy mb-2">1-Listing Free Pilot Checklist</div>
+            <ul class="text-xs text-slate" style="padding-left:16px;margin:0;display:flex;flex-direction:column;gap:6px;">
+              <li>Use only listing info &amp; photos authorized by the agent &amp; brokerage.</li>
+              <li>Clearly label Facts, Seller Statements, and Estimates.</li>
+              <li>Private accuracy review with the realtor before sharing with clients.</li>
+              <li>Zero competing agent ads—every inquiry goes back to the listing agent.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-7 card p-6">
+          <div class="text-xs font-extrabold uppercase text-coral">Live Miniature Widget Preview</div>
+          <h3 class="text-lg font-extrabold text-navy mt-1 mb-4">How Porch Pop Appears on a Realtor&rsquo;s Homepage</h3>
+          <div class="card" style="overflow:hidden;border:2px solid var(--navy);">
+            <div class="p-4 flex flex-wrap items-center justify-between gap-3" style="background:var(--navy);color:#fff;">
+              <div class="flex items-center gap-3">
+                <div style="width:42px;height:42px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;font-weight:800;">JE</div>
+                <div>
+                  <div id="rp-out-name" class="font-extrabold text-base">Jordan Ellis, REALTOR&reg;</div>
+                  <div id="rp-out-broker" class="text-xs" style="color:#cbd5e1;">Permian Basin Premier Realty</div>
+                </div>
+              </div>
+              <span class="badge badge-coral" style="background:rgba(240,93,67,0.22);color:#ffb4a8;">Powered by Porch Pop</span>
+            </div>
+            <div class="p-5" style="background:var(--bg);">
+              <div class="text-sm font-extrabold text-navy">Featured Interactive Property Report: 18 Juniper Lane</div>
+              <p class="text-xs text-slate mt-1">Explore editable renovation scenarios, 8-card Midland flood &amp; safety checks, and side-by-side comparisons before your showing.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <button id="btn-try-cobrand" class="btn btn-coral">Open Full Co-Branded Report &rarr;</button>
+                <button data-nav="compare" class="btn btn-navy">Compare Listings</button>
+              </div>
+              <div id="rp-out-contact" class="text-xs font-bold text-muted mt-4">Questions? Contact (432) 555-0194 • jordan@pbpremier.example</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 2-STEP QUICK-ADD REAL HOUSE MODAL ==================== -->
+  <div id="qa-modal" class="overlay hidden no-print">
+    <div class="modal-box">
+      <div class="p-5 flex items-center justify-between" style="background:var(--navy);color:#fff;">
+        <div>
+          <h3 class="text-lg font-extrabold">Quick-Add a Real House or Vacant Land</h3>
+          <div class="text-xs" style="color:#cbd5e1;">Saved privately in your browser — drops a pin on the Midland map &amp; builds all 8 Area Audit cards.</div>
+        </div>
+        <button id="qa-close" class="btn btn-glass" style="padding:6px 10px;">✕</button>
+      </div>
+
+      <div class="p-4 flex flex-wrap gap-2" style="background:var(--bg);border-bottom:1px solid var(--slate-200);">
+        <button id="qa-pill-1" class="btn btn-navy" style="padding:7px 14px;font-size:12px;">1. Property Basics &amp; Map Quadrant</button>
+        <button id="qa-pill-2" class="btn btn-soft" style="padding:7px 14px;font-size:12px;">2. Real House Research Helper (Official Portals)</button>
+      </div>
+
+      <form id="qa-form" class="p-6">
+        <div id="qa-step-1">
+          <div class="grid-2">
+            <div style="grid-column:span 2;"><label class="pp-label">Address or Nickname *</label><input id="qa-name" required class="pp-input" placeholder="e.g. Oakwood Test House #1" /></div>
+            <div><label class="pp-label">Property Type</label><select id="qa-type" class="pp-select"><option>House</option><option>Vacant Land</option></select></div>
+            <div><label class="pp-label">Asking Price *</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="qa-price" type="number" required class="pp-group-field" placeholder="295000" /></div></div>
+            <div><label class="pp-label">Living / Lot Sq Ft</label><div class="pp-input-group"><input id="qa-sqft" type="number" class="pp-group-field" placeholder="1900" /><span class="pp-addon pp-addon-r">sq ft</span></div></div>
+            <div><label class="pp-label">Midland Map Quadrant</label>
+              <select id="qa-quad" class="pp-select">
+                <option value="NW">NW Midland</option>
+                <option value="NE">NE Midland</option>
+                <option value="Central" selected>Central Midland</option>
+                <option value="SW">SW Midland</option>
+                <option value="SE">SE Midland</option>
+              </select>
+            </div>
+            <div><label class="pp-label">Beds</label><input id="qa-beds" type="number" value="3" class="pp-input" /></div>
+            <div><label class="pp-label">Baths</label><input id="qa-baths" type="number" step="0.5" value="2" class="pp-input" /></div>
+            <div><label class="pp-label">Year Built</label><input id="qa-year" type="number" placeholder="2015" class="pp-input" /></div>
+            <div><label class="pp-label">Roof / HVAC Notes</label><input id="qa-systems" placeholder="e.g. Roof 2021, HVAC 2020" class="pp-input" /></div>
+            <div><label class="pp-label">Est. Repairs / Site Prep</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="qa-repairs" type="number" value="6000" class="pp-group-field" /></div></div>
+            <div><label class="pp-label">Est. Monthly Rent</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="qa-rent" type="number" value="2300" class="pp-group-field" /><span class="pp-addon pp-addon-r">/mo</span></div></div>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 mt-5">
+            <button type="button" id="qa-cancel" class="btn btn-soft">Cancel</button>
+            <div class="flex gap-2">
+              <button type="button" id="qa-next-2" class="btn btn-navy">Next: Research Helper &rarr;</button>
+              <button type="submit" class="btn btn-coral">Save House Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="qa-step-2" class="hidden">
+          <div class="card p-4 mb-4" style="background:var(--sky-soft);border-color:var(--sky-border);box-shadow:none;">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="text-xs font-extrabold uppercase" style="color:var(--sky-dark);">Official Public Portals — Zero Scraping</div>
+                <div class="text-xs text-slate">Copy your address once, then open any official Midland/FEMA portal in a new tab.</div>
+              </div>
+              <button type="button" id="qa-copy-addr" class="btn btn-navy" style="padding:7px 12px;font-size:12px;">📋 Copy Address</button>
+            </div>
+            <div class="grid-2 text-xs font-bold">
+              <a href="https://midcad.org/" target="_blank" rel="noopener noreferrer" class="btn btn-soft" style="justify-content:space-between;background:#fff;"><span>1. MCAD (Taxes/SqFt)</span><span class="text-coral">Open &nearr;</span></a>
+              <a href="https://msc.fema.gov/portal/search" target="_blank" rel="noopener noreferrer" class="btn btn-soft" style="justify-content:space-between;background:#fff;"><span>2. FEMA Flood Map</span><span class="text-coral">Open &nearr;</span></a>
+              <a href="https://geostation-comgis.hub.arcgis.com/" target="_blank" rel="noopener noreferrer" class="btn btn-soft" style="justify-content:space-between;background:#fff;"><span>3. Midland GeoStation GIS</span><span class="text-coral">Open &nearr;</span></a>
+              <a href="https://www.midlandtexas.gov/1424/PermitMidland" target="_blank" rel="noopener noreferrer" class="btn btn-soft" style="justify-content:space-between;background:#fff;"><span>4. PermitMidland</span><span class="text-coral">Open &nearr;</span></a>
+              <a href="https://www.midlandtexas.gov/880/View-Crime-Data" target="_blank" rel="noopener noreferrer" class="btn btn-soft" style="grid-column:span 2;justify-content:space-between;background:#fff;"><span>5. City of Midland Official Crime Data</span><span class="text-coral">Open &nearr;</span></a>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div><label class="pp-label">Flood Zone Finding</label><input id="qa-flood" class="pp-input" placeholder="e.g. Zone X (Minimal Risk)" /></div>
+            <div><label class="pp-label">Tax / Zoning Notes</label><input id="qa-zoning" class="pp-input" placeholder="e.g. R-1, est. $4,200/yr tax" /></div>
+            <div style="grid-column:span 2;"><label class="pp-label">Public Safety / Crime Map Notes</label><input id="qa-safety" class="pp-input" placeholder="Optional notes from official Midland Crime Data" /></div>
+            <div style="grid-column:span 2;"><label class="pp-label">Nearby Construction / Permit Notes</label><input id="qa-permits" class="pp-input" placeholder="Optional notes from PermitMidland" /></div>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-2 mt-5">
+            <button type="button" id="qa-back-1" class="btn btn-soft">&larr; Back</button>
+            <button type="submit" class="btn btn-coral">Save House &amp; Build Report</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== LIVE PORCH POP ASSISTANT DRAWER ==================== -->
+  <div id="asst-backdrop" class="drawer-backdrop hidden no-print"></div>
+  <aside id="asst-drawer" class="drawer hidden no-print" aria-label="Porch Pop Assistant">
+    <div class="p-5 flex items-center justify-between" style="background:var(--navy);color:#fff;">
+      <div>
+        <div class="font-extrabold text-base">Porch Pop Assistant</div>
+        <div id="asst-context" class="text-xs" style="color:#cbd5e1;">Context: 18 Juniper Lane • Homebuyer View</div>
+      </div>
+      <button id="asst-close" class="btn btn-glass" style="padding:6px 10px;">✕</button>
+    </div>
+    <div id="asst-chips" class="p-3 flex flex-wrap gap-2" style="background:var(--bg);border-bottom:1px solid var(--slate-200);"></div>
+    <div id="asst-messages" class="p-4 flex flex-col gap-3" style="flex:1;overflow-y:auto;">
+      <div class="card p-3 text-sm" style="background:var(--bg);box-shadow:none;">
+        Hi! I&rsquo;m the <strong>Porch Pop Assistant</strong>. Ask me anything about this home&rsquo;s monthly budget, repairs, star grade, flood &amp; safety checks, or your comparison shortlist.
+      </div>
+    </div>
+    <form id="asst-form" class="p-3 flex gap-2" style="border-top:1px solid var(--slate-200);">
+      <input id="asst-input" class="pp-input" placeholder="Ask Porch Pop Assistant..." />
+      <button type="submit" id="asst-send-btn" class="btn btn-coral">Send</button>
+    </form>
+  </aside>
+
+  <div id="toast" class="hidden"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== OFFICIAL MIDLAND & FEMA LINKS (NO SCRAPING) ====================
+      const LINKS = {
+        mcad: 'https://midcad.org/',
+        fema: 'https://msc.fema.gov/portal/search',
+        gis: 'https://geostation-comgis.hub.arcgis.com/',
+        permits: 'https://www.midlandtexas.gov/1424/PermitMidland',
+        crime: 'https://www.midlandtexas.gov/880/View-Crime-Data'
+      };
+
+      const QUAD_POS = {
+        NW: { x: 24, y: 26 },
+        NE: { x: 74, y: 26 },
+        Central: { x: 50, y: 48 },
+        SW: { x: 25, y: 74 },
+        SE: { x: 75, y: 74 }
+      };
+
+      const DEV_PINS = [
+        { id: 'd1', name: 'Juniper Trail Extension', status: 'Permitted', x: 34, y: 34, note: 'Illustrative sample project: paved neighborhood trail extension.' },
+        { id: 'd2', name: 'Ash Crossing Retail Plaza', status: 'Proposed', x: 64, y: 28, note: 'Illustrative sample project: proposed retail & dining plaza.' },
+        { id: 'd3', name: 'Quarry Water-Main Upgrade', status: 'Under Construction', x: 70, y: 66, note: 'Illustrative sample project: municipal 8-inch water line upgrade.' }
+      ];
+
+      // ==================== 8-CARD AREA, PUBLIC SAFETY & RISK AUDIT BUILDER ====================
+      function buildAreaAudit(name, opts) {
+        const o = opts || {};
+        const flood = o.flood || 'Verify Official Record on FEMA Flood Map';
+        const safety = o.safety || 'Needs Verification — check City of Midland Official Crime Data for objective 12-month incident maps.';
+        const permits = o.permits || 'Needs Verification — check PermitMidland for active nearby building permits and planning agendas.';
+        const zoning = o.zoning || 'Needs Verification — confirm municipal zoning, setbacks, and HOA rules on Midland GeoStation GIS.';
+        const schools = o.schools || 'Check official school attendance zones, neighborhood parks, and library branches on Midland GeoStation GIS.';
+        const traffic = o.traffic || 'Drive the street at rush hour and dusk to verify traffic speed, street lighting, and arterial road noise.';
+        const taxes = o.taxes || 'Look up official property tax history, exemptions, and square footage on Midland Central Appraisal District (MCAD).';
+        const utilities = o.utilities || 'Confirm municipal water/sewer vs. private well/septic, lot drainage, and fiber internet availability.';
+        return [
+          { num: 1, group: 'safety', title: 'Flood Risk', risk: flood.indexOf('AE') !== -1 ? 'Higher Caution' : (flood.indexOf('Zone X') !== -1 ? 'Low Risk' : 'Verify Record'), checks: 'Official FEMA flood zone designation and stormwater drainage around the lot.', details: flood, matters: 'Zone AE typically requires mandatory flood insurance ($1,000–$3,000+/yr) and raises water-damage exposure.', sourceName: 'FEMA Flood Map Service Center', url: LINKS.fema },
+          { num: 2, group: 'safety', title: 'Public Safety & Crime Data', risk: o.safety ? 'User Noted' : 'Verify Record', checks: 'Objective public incident maps without subjective neighborhood letter grades (Fair-Housing safe).', details: safety, matters: 'Gives buyers and renters factual safety context directly from official municipal records.', sourceName: 'City of Midland Official Crime Data', url: LINKS.crime },
+          { num: 3, group: 'growth', title: 'Nearby Construction & Development', risk: o.permits ? 'User Noted' : 'Verify Record', checks: 'Proposed, approved, permitted, and under-construction projects near this parcel.', details: permits, matters: 'Nearby projects can affect traffic, noise, and neighborhood demand (not guaranteed to raise value).', sourceName: 'City of Midland PermitMidland Portal', url: LINKS.permits },
+          { num: 4, group: 'growth', title: 'Zoning & Land Use', risk: o.zoning ? 'User Noted' : 'Verify Record', checks: 'Current municipal zoning, HOA rules, rental caps, and deed restrictions.', details: zoning, matters: 'Determines what can be built next door and whether investors can lease the property freely.', sourceName: 'City of Midland GeoStation GIS Hub', url: LINKS.gis },
+          { num: 5, group: 'living', title: 'Schools & Amenities', risk: 'Info Check', checks: 'Distance to public parks, schools, groceries, and community libraries.', details: schools, matters: 'Everyday convenience strongly influences both family livability and long-term resale appeal.', sourceName: 'City of Midland GeoStation GIS Hub', url: LINKS.gis },
+          { num: 6, group: 'safety', title: 'Traffic, Noise & Roadways', risk: 'On-Site Check', checks: 'Cut-through traffic, highway/rail proximity, sidewalks, and evening street lighting.', details: traffic, matters: 'Impacts daily quietness, child/pet safety, and tenant retention.', sourceName: 'City of Midland GeoStation GIS Hub', url: LINKS.gis },
+          { num: 7, group: 'living', title: 'Property Taxes & HOA', risk: 'Verify Record', checks: 'Official county appraisal district valuation, tax rate, HOA dues, and homestead exemptions.', details: taxes, matters: 'Texas property taxes and HOA rules are a major part of true monthly housing costs.', sourceName: 'Midland Central Appraisal District (MCAD)', url: LINKS.mcad },
+          { num: 8, group: 'living', title: 'Utilities & Drainage', risk: 'Verify Record', checks: 'City water vs. well, city sewer vs. septic, lot grading/drainage, and broadband internet.', details: utilities, matters: 'Septic, well, or utility tap fees can add thousands in unexpected ownership or build costs.', sourceName: 'City of Midland GeoStation GIS Hub', url: LINKS.gis }
+        ];
+      }
+
+      // ==================== 3 FICTIONAL SAMPLE PROPERTIES WITH GENERATED PHOTOS ====================
+      const SAMPLE_HOMES = {
+        juniper: {
+          id: 'juniper', isSample: true, name: '18 Juniper Lane', type: 'House',
+          defaultPhoto: 'ac5d3275.jpeg',
+          price: 250000, sqft: 1800, beds: 3, baths: 2, yearBuilt: 1998, lot: '0.22-acre lot',
+          roofYear: 2021, hvacYear: 2019, waterYear: 2020, extYear: 2021, hvacNote: 'Serviced Mar 2026',
+          rent: 2100, x: 26, y: 36, floodZone: 'Zone X (Minimal Risk)', areaRisk: 1,
+          repairs: [
+            { item: 'Kitchen refresh (cabinets & counters)', cost: 12000, enabled: true, tag: 'Estimate', status: 'Planned Cosmetic' },
+            { item: 'Interior painting (walls & trim)', cost: 4000, enabled: true, tag: 'Estimate', status: 'Cosmetic Refresh' },
+            { item: 'Fence work', cost: 2000, enabled: true, tag: 'Seller Statement', status: 'Minor Repair' }
+          ],
+          areaAudit: buildAreaAudit('18 Juniper Lane', {
+            flood: 'Fictional Sample: FEMA Zone X (Minimal Flood Hazard). Curb-and-gutter street drains well.',
+            safety: 'Fictional Sample: Low residential incident density; 1.4 mi to Fire Station #3.',
+            permits: 'Fictional Sample: Juniper Trail Extension (Permitted, 0.4 mi) & Westside Clinic (Under Construction, 1.1 mi).',
+            zoning: 'Fictional Sample: Single-Family R-1 zoning with NO HOA.',
+            schools: 'Fictional Sample: 0.4 mi to Juniper Creek Park, 0.8 mi to Westside Elementary, 1.1 mi to grocery & library.',
+            traffic: 'Fictional Sample: Quiet interior street with continuous sidewalks and LED streetlights.',
+            taxes: 'Fictional Sample: Est. ~$4,500/yr Texas property tax (~1.8% modeled rate). Verify on MCAD.',
+            utilities: 'Fictional Sample: Municipal water & sewer connected; 1 Gbps fiber available.'
+          }),
+          checklist: [
+            'Request written invoice for the March 2026 HVAC service.',
+            'Confirm whether the 2021 roof has a transferable warranty.',
+            'Get 2+ contractor bids to validate the $12,000 kitchen refresh.',
+            'Verify FEMA Flood Zone X status on msc.fema.gov.',
+            'Review objective 12-month incident map on Midland Official Crime Data.',
+            'Confirm exact Texas property tax & homeowners insurance quotes.'
+          ]
+        },
+        ash: {
+          id: 'ash', isSample: true, name: '42 Ash Court', type: 'House',
+          defaultPhoto: '728bb5df.jpeg',
+          price: 310000, sqft: 2250, beds: 4, baths: 2, yearBuilt: 2012, lot: '0.28-acre lot',
+          roofYear: 2023, hvacYear: 2022, waterYear: 2022, extYear: 2023, hvacNote: 'Serviced Apr 2026',
+          rent: 2600, x: 58, y: 24, floodZone: 'Zone X (Minimal Risk)', areaRisk: 1,
+          repairs: [
+            { item: 'Deck refinishing', cost: 3000, enabled: true, tag: 'Estimate', status: 'Preventive' },
+            { item: 'Gutter repairs', cost: 1500, enabled: true, tag: 'Seller Statement', status: 'Minor Repair' },
+            { item: 'Landscaping', cost: 2000, enabled: true, tag: 'Estimate', status: 'Curb Appeal' }
+          ],
+          areaAudit: buildAreaAudit('42 Ash Court', {
+            flood: 'Fictional Sample: FEMA Zone X (Minimal Flood Hazard). 2012 subdivision drainage.',
+            safety: 'Fictional Sample: Quiet cul-de-sac pocket; 1.8 mi to Fire Station #5.',
+            permits: 'Fictional Sample: Proposed Ash Crossing Retail Plaza (0.9 mi, Q4 timeline).',
+            zoning: 'Fictional Sample: R-1 zoning with light HOA ($25/mo est. — verify lease rules).',
+            schools: 'Fictional Sample: 0.5 mi to Ash Meadow Trails, 0.9 mi to Midland Oaks Elementary.',
+            traffic: 'Fictional Sample: Dead-end cul-de-sac with zero cut-through traffic.',
+            taxes: 'Fictional Sample: Est. ~$5,580/yr Texas property tax (~1.8% modeled rate). Verify on MCAD.',
+            utilities: 'Fictional Sample: Underground electric, city water/sewer, dual fiber internet.'
+          }),
+          checklist: [
+            'Request April 2026 HVAC service record and 2023 roof permit.',
+            'Ask insurer if the 2023 roof qualifies for an impact-resistant discount.',
+            'Confirm HOA bylaws, dues, and any rental restrictions.',
+            'Inspect deck framing before budgeting $3,000 for refinishing.',
+            'Verify FEMA Flood Zone X status on msc.fema.gov.',
+            'Confirm exact Texas property tax estimate at $310,000.'
+          ]
+        },
+        quarry: {
+          id: 'quarry', isSample: true, name: 'Quarry Road Lot', type: 'Vacant Land',
+          defaultPhoto: 'cb3fa261.jpeg',
+          price: 95000, sqft: 60984, beds: 0, baths: 0, yearBuilt: null, lot: '1.4 acres (Vacant Land)',
+          roofYear: null, hvacYear: null, waterYear: null, extYear: null, hvacNote: 'N/A (Vacant Land)',
+          rent: 0, x: 76, y: 72, floodZone: 'Zone AE Border (Verify Survey)', areaRisk: 3,
+          repairs: [
+            { item: 'Site clearing (excl. house build)', cost: 6000, enabled: true, tag: 'Estimate', status: 'Site Prep' },
+            { item: 'Grading & drainage pad', cost: 9000, enabled: true, tag: 'Estimate', status: 'Site Prep' },
+            { item: 'Utility connections (water, electric, septic)', cost: 20000, enabled: true, tag: 'Estimate', status: 'Infrastructure' }
+          ],
+          areaAudit: buildAreaAudit('Quarry Road Lot', {
+            flood: 'Fictional Sample: Rear corner borders FEMA Zone AE. Order topographic survey before siting a house.',
+            safety: 'Fictional Sample: Semi-rural county road; 2.8 mi to County Fire Station #4.',
+            permits: 'Fictional Sample: Quarry Water-Main Upgrade (Under Construction, 0.2 mi) & West Ridge Subdivision (Proposed).',
+            zoning: 'Fictional Sample: Rural Residential zoning; no HOA. Verify setbacks and allowed home types.',
+            schools: 'Fictional Sample: 3.2 mi to grocery & schools; open rural views.',
+            traffic: 'Fictional Sample: Paved 2-lane county road (45 mph), no sidewalks.',
+            taxes: 'Fictional Sample: Lower vacant-land tax today; taxes increase after building a home.',
+            utilities: 'Fictional Sample: 8-inch water main along road, electric at corner, septic system required.'
+          }),
+          checklist: [
+            'Order a topographic survey to verify the exact FEMA Zone AE border.',
+            'Confirm exact 8-inch water-main tap fee and electric service drop cost.',
+            'Order a septic percolation (perc) test before closing.',
+            'Check title commitment for pipeline, utility, or mineral easements.',
+            'Verify county zoning, setbacks, and allowed home types.',
+            'Get separate house-construction bids (site prep excludes building a house).'
+          ]
+        }
+      };
+
+      // ==================== APP STATE ====================
+      let currentPage = 'home';
+      let userMode = 'homebuyer';
+      let browseView = 'split';
+      let typeFilter = 'all';
+      let mapLayers = { houses: true, land: true, dev: false };
+      let mapZoom = 1;
+      let activeReportId = 'juniper';
+      let areaFilter = 'all';
+      let candleMode = 'scenario';
+      let candleOpts = { appPct: 3.5, years: 5, extraRepair: 0 };
+      let candleBoxes = [];
+      let uploadTarget = null;
+      let checkedSet = {};
+      let memoryPhotos = {};
+
+      // ==================== STORAGE & FORMAT HELPERS ====================
+      const fmt = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
+
+      function getUserHomes() {
+        try { return JSON.parse(localStorage.getItem('pp_v8_homes') || '[]'); } catch (e) { return []; }
+      }
+      function saveUserHomes(arr) {
+        try { localStorage.setItem('pp_v8_homes', JSON.stringify(arr)); } catch (e) {}
+      }
+      function getAllHomes() {
+        const map = {};
+        Object.keys(SAMPLE_HOMES).forEach(k => { map[k] = SAMPLE_HOMES[k]; });
+        getUserHomes().forEach(h => { map[h.id] = h; });
+        return map;
+      }
+      function getCompareIds() {
+        try {
+          const raw = localStorage.getItem('pp_v8_cmp');
+          const all = getAllHomes();
+          if (!raw) return ['juniper', 'ash'];
+          const parsed = JSON.parse(raw).filter(id => !!all[id]);
+          return parsed.length ? parsed : ['juniper', 'ash'];
+        } catch (e) { return ['juniper', 'ash']; }
+      }
+      function saveCompareIds(ids) {
+        try { localStorage.setItem('pp_v8_cmp', JSON.stringify(ids)); } catch (e) {}
+        updateCompareBadges();
+      }
+      function getPhotoUrl(h) {
+        if (!h) return '8ea9b63b.jpeg';
+        if (memoryPhotos[h.id]) return memoryPhotos[h.id];
+        try {
+          const saved = localStorage.getItem('pp_v8_photo_' + h.id);
+          if (saved) return saved;
+        } catch (e) {}
+        return h.defaultPhoto || (h.type === 'Vacant Land' ? 'cb3fa261.jpeg' : 'ac5d3275.jpeg');
+      }
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(window._ppT);
+        window._ppT = setTimeout(() => t.classList.add('hidden'), 2800);
+      }
+
+      // ==================== FINANCIAL & STAR RATING ENGINE ====================
+      function calcPI(principal, ratePct, years) {
+        const r = (ratePct / 100) / 12;
+        const n = years * 12;
+        if (principal <= 0) return 0;
+        if (r === 0) return principal / n;
+        return principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      }
+      function calcRemBal(principal, ratePct, years, monthsPaid) {
+        const r = (ratePct / 100) / 12;
+        const n = years * 12;
+        if (principal <= 0) return 0;
+        if (r === 0) return Math.max(0, principal * (1 - monthsPaid / n));
+        return Math.max(0, principal * (Math.pow(1 + r, n) - Math.pow(1 + r, monthsPaid)) / (Math.pow(1 + r, n) - 1));
+      }
+      function getRepairsTotal(h) {
+        return (h.repairs || []).reduce((s, r) => s + (r.enabled === false ? 0 : (Number(r.cost) || 0)), 0);
+      }
+      function runModel(p) {
+        const price = Number(p.price) || 0;
+        const downPct = p.downPct !== undefined ? Number(p.downPct) : 20;
+        const rate = p.rate !== undefined ? Number(p.rate) : 6.75;
+        const term = p.term !== undefined ? Number(p.term) : 30;
+        const repairs = Number(p.repairs) || 0;
+        const close = p.close !== undefined ? Number(p.close) : Math.round(price * 0.03);
+        const rent = Number(p.rent) || 0;
+        const vacPct = p.vacPct !== undefined ? Number(p.vacPct) : 5;
+        const otherMo = p.otherMo !== undefined ? Number(p.otherMo) : 580;
+        const appPct = p.appPct !== undefined ? Number(p.appPct) : 3.5;
+        const years = Math.max(1, Number(p.years) || 4);
+        const sellPct = p.sellPct !== undefined ? Number(p.sellPct) : 6;
+
+        const down = price * (downPct / 100);
+        const cashInvested = down + repairs + close;
+        const loan = Math.max(0, price - down);
+        const pi = calcPI(loan, rate, term);
+        const taxMo = Math.round((price * 0.018) / 12);
+        const insMo = Math.round((price * 0.009) / 12);
+        const monthlyHousing = pi + taxMo + insMo + 200;
+
+        const effRent = rent * (1 - vacPct / 100);
+        const monthlyCF = effRent - pi - otherMo;
+        const totalCF = monthlyCF * 12 * years;
+        const salePrice = price * Math.pow(1 + appPct / 100, years);
+        const remBal = calcRemBal(loan, rate, term, years * 12);
+        const netSale = salePrice * (1 - sellPct / 100) - remBal;
+        const totalGain = (netSale + totalCF) - cashInvested;
+        const aar = cashInvested > 0 ? ((totalGain / cashInvested) / years) * 100 : 0;
+        const paybackYears = monthlyCF > 0 ? cashInvested / (monthlyCF * 12) : Infinity;
+
+        const c1 = totalGain > 0;
+        const c2 = aar >= 8;
+        const c3 = monthlyCF > 0;
+        const c4 = paybackYears <= years;
+        let stars = 1 + (c1 ? 1 : 0) + (c2 ? 1 : 0) + (c3 ? 1 : 0) + (c4 ? 1 : 0);
+        if (totalGain < 0) stars = Math.min(stars, 2);
+        const labels = { 1: 'Weak Outlook', 2: 'High Caution', 3: 'Mixed Potential', 4: 'Promising', 5: 'Strong Candidate' };
+        return { cashInvested, pi, taxMo, insMo, monthlyHousing, monthlyCF, totalCF, salePrice, remBal, netSale, totalGain, aar, paybackYears, stars, label: labels[stars], checks: { c1, c2, c3, c4 } };
+      }
+
+      function renderStars(stars, label, size, dark) {
+        const sz = size || 26;
+        let svgs = '';
+        for (let i = 1; i <= 5; i++) {
+          const fill = i <= stars ? '#f59e0b' : (dark ? '#334155' : '#cbd5e1');
+          svgs += '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="' + fill + '"><path d="M12 2.25l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.14l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.25z"/></svg>';
+        }
+        const pillStyle = dark ? 'background:rgba(255,255,255,0.16);color:#fff;' : 'background:#fffbeb;color:#92400e;border:1px solid #fde68a;';
+        return '<div class="flex flex-wrap items-center gap-2"><div class="flex items-center gap-1">' + svgs + '</div><span class="badge" style="' + pillStyle + '">' + stars + '/5 ' + label + '</span></div>';
+      }
+
+      // ==================== ANTI-BLANK-PAGE NAVIGATION ====================
+      function updateCompareBadges() {
+        const c = getCompareIds().length;
+        document.getElementById('nav-cmp-badge').textContent = c;
+        document.getElementById('hero-cmp-badge').textContent = c;
+      }
+
+      function switchPage(page) {
+        const valid = ['home', 'report', 'compare', 'calculators', 'list', 'realtor'];
+        currentPage = valid.indexOf(page) !== -1 ? page : 'home';
+        document.getElementById('main-header').classList.toggle('hidden', currentPage === 'home');
+        valid.forEach(p => {
+          const sec = document.getElementById('page-' + p);
+          if (sec) sec.classList.toggle('hidden', p !== currentPage);
+        });
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === currentPage));
+        try {
+          if (currentPage === 'home') renderBrowse();
+          if (currentPage === 'report') { populateReportSelect(); renderReport(); }
+          if (currentPage === 'compare') renderCompare();
+          if (currentPage === 'calculators') { populateCalcLoader(); calcBudget(); calcInvest(); }
+          if (currentPage === 'list') renderSavedDrafts();
+        } catch (err) {
+          console.error('Render error:', err);
+        }
+        updateAssistantContext();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function setMode(mode) {
+        userMode = mode === 'investor' ? 'investor' : 'homebuyer';
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === userMode));
+        updateAssistantContext();
+        renderAssistantChips();
+        if (currentPage === 'home') renderBrowse();
+        if (currentPage === 'report') renderReport();
+        if (currentPage === 'compare') renderCompare();
+        showToast('Switched to ' + (userMode === 'homebuyer' ? 'Homebuyer View' : 'Investor View'));
+      }
+
+      // ==================== PAGE 1: HOME MAP & GALLERY ====================
+      function getFilteredHomes() {
+        const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+        const maxP = Number(document.getElementById('max-price-select').value) || 99999999;
+        return Object.values(getAllHomes()).filter(h => {
+          if (typeFilter !== 'all' && h.type !== typeFilter) return false;
+          if (h.price > maxP) return false;
+          if (q) {
+            const hay = (h.name + ' ' + h.type + ' ' + h.lot + ' ' + h.price).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderBrowse() {
+        const homes = getFilteredHomes();
+        const cmpIds = getCompareIds();
+        document.getElementById('gallery-status').textContent = 'Showing ' + homes.length + (homes.length === 1 ? ' property' : ' properties');
+
+        const cont = document.getElementById('browse-container');
+        const mapCol = document.getElementById('map-col');
+        const gridCol = document.getElementById('grid-col');
+        const grid = document.getElementById('gallery-grid');
+        if (browseView === 'split') {
+          cont.className = 'browse-split'; mapCol.classList.remove('hidden'); gridCol.classList.remove('hidden'); grid.className = 'cards-grid-2';
+        } else if (browseView === 'map') {
+          cont.className = 'browse-map-only'; mapCol.classList.remove('hidden'); gridCol.classList.add('hidden');
+        } else {
+          cont.className = 'browse-grid-only'; mapCol.classList.add('hidden'); gridCol.classList.remove('hidden'); grid.className = 'cards-grid-3';
+        }
+
+        // Map Pins
+        let pinsHtml = '';
+        homes.forEach(h => {
+          const isLand = h.type === 'Vacant Land';
+          if (isLand && !mapLayers.land) return;
+          if (!isLand && !mapLayers.houses) return;
+          const lbl = '$' + Math.round(h.price / 1000) + 'k' + (isLand ? ' Land' : '');
+          pinsHtml += '<button class="map-pin ' + (isLand ? 'pin-land' : 'pin-house') + '" data-pin-home="' + h.id + '" style="left:' + h.x + '%;top:' + h.y + '%;">' + lbl + '</button>';
+        });
+        if (mapLayers.dev) {
+          DEV_PINS.forEach(d => {
+            pinsHtml += '<button class="map-pin pin-dev" data-pin-dev="' + d.id + '" style="left:' + d.x + '%;top:' + d.y + '%;">🏗️ ' + d.status + '</button>';
+          });
+        }
+        document.getElementById('map-pins-layer').innerHTML = pinsHtml;
+
+        // Property Cards
+        if (!homes.length) {
+          grid.innerHTML = '<div class="card p-6" style="grid-column:1/-1;text-align:center;"><p class="text-sm font-bold text-slate mb-3">No properties match those filters.</p><button class="btn btn-coral" id="empty-qa-btn">+ Quick-Add Real House</button></div>';
+          return;
+        }
+        grid.innerHTML = homes.map(h => {
+          const rep = getRepairsTotal(h);
+          const m = runModel({ price: h.price, repairs: rep, rent: h.rent, years: 4 });
+          const inCmp = cmpIds.indexOf(h.id) !== -1;
+          const photoUrl = getPhotoUrl(h);
+          const modeHtml = userMode === 'homebuyer'
+            ? '<div class="mt-2">' + renderStars(m.stars, m.label, 26, false) + '</div><div class="grid-2 mt-3" style="gap:8px;"><div style="background:var(--bg);padding:8px 10px;border-radius:10px;"><div class="text-xs text-muted">Est. Monthly</div><div class="font-extrabold text-sm">' + fmt(m.monthlyHousing) + '/mo</div></div><div style="background:var(--bg);padding:8px 10px;border-radius:10px;"><div class="text-xs text-muted">' + (h.type === 'Vacant Land' ? 'Site Prep' : 'Est. Repairs') + '</div><div class="font-extrabold text-sm">' + fmt(rep) + '</div></div></div>'
+            : '<div class="mt-2">' + renderStars(m.stars, m.label, 26, false) + '</div><div class="flex justify-between text-xs font-bold mt-3" style="background:var(--bg);padding:8px 10px;border-radius:10px;"><span>Rent: ' + (h.rent > 0 ? fmt(h.rent) + '/mo' : 'N/A') + '</span><span class="' + (m.monthlyCF >= 0 ? 'text-emerald' : 'text-coral') + '">CF: ' + (m.monthlyCF >= 0 ? '+' : '-') + fmt(Math.abs(m.monthlyCF)) + '</span></div>';
+
+          return '<article class="card" data-card-id="' + h.id + '" style="overflow:hidden;display:flex;flex-direction:column;">' +
+            '<div class="prop-media" data-open-report="' + h.id + '">' +
+              '<img src="' + photoUrl + '" alt="' + h.name + '" onerror="this.src=\'https://placehold.co/600x400/0f223d/ffffff?text=' + encodeURIComponent(h.name) + '\'" />' +
+              '<span class="badge ' + (h.isSample ? 'badge-navy' : 'badge-emerald') + '" style="position:absolute;top:10px;left:10px;">' + (h.isSample ? 'Fictional Sample' : 'Private Real House') + '</span>' +
+              '<button class="btn btn-glass no-print" data-upload-photo="' + h.id + '" style="position:absolute;bottom:8px;right:8px;padding:5px 9px;font-size:11px;background:rgba(15,34,61,0.78);">📷 Change Photo</button>' +
+            '</div>' +
+            '<div class="p-4 flex flex-col justify-between gap-3" style="flex:1;">' +
+              '<div><div class="flex justify-between items-start gap-2"><h3 class="text-base font-extrabold text-navy">' + h.name + '</h3><strong class="text-lg font-extrabold text-coral">' + fmt(h.price) + '</strong></div>' +
+              '<div class="text-xs font-bold text-muted mt-1">' + (h.type === 'Vacant Land' ? h.lot : h.beds + ' bd • ' + h.baths + ' ba • ' + h.sqft.toLocaleString() + ' sq ft • Built ' + (h.yearBuilt || 'N/A')) + '</div>' +
+              modeHtml + '</div>' +
+              '<div class="flex gap-2 mt-2"><button class="btn btn-coral" data-open-report="' + h.id + '" style="flex:1;">Open Report</button>' +
+              '<button class="btn ' + (inCmp ? 'btn-emerald' : 'btn-soft') + '" data-toggle-cmp="' + h.id + '">' + (inCmp ? '✓ Comparing' : '+ Compare') + '</button></div>' +
+            '</div></article>';
+        }).join('');
+      }
+
+      function showMapPopupForHome(id) {
+        const h = getAllHomes()[id];
+        if (!h) return;
+        const rep = getRepairsTotal(h);
+        const m = runModel({ price: h.price, repairs: rep, rent: h.rent, years: 4 });
+        const inCmp = getCompareIds().indexOf(id) !== -1;
+        const pop = document.getElementById('map-popup');
+        pop.innerHTML =
+          '<div class="p-4">' +
+          '<div class="flex justify-between items-start gap-2"><strong class="text-sm text-navy">' + h.name + '</strong><button id="close-map-pop" class="text-xs font-extrabold text-muted">✕</button></div>' +
+          '<div class="text-lg font-extrabold text-coral mt-1">' + fmt(h.price) + '</div>' +
+          '<div class="text-xs text-muted mt-1">' + (h.type === 'Vacant Land' ? h.lot : h.beds + ' bd • ' + h.baths + ' ba • ' + h.sqft.toLocaleString() + ' sq ft') + '</div>' +
+          '<div class="mt-2">' + renderStars(m.stars, m.label, 20, false) + '</div>' +
+          '<div class="text-xs font-bold mt-2" style="color:var(--navy);">' + (userMode === 'homebuyer' ? 'Est. Monthly: ' + fmt(m.monthlyHousing) + '/mo' : '4-Yr ROI: ' + m.aar.toFixed(1) + '%/yr') + '</div>' +
+          '<div class="flex gap-2 mt-3"><button class="btn btn-coral" data-open-report="' + h.id + '" style="flex:1;padding:7px 10px;font-size:12px;">Open Report</button>' +
+          '<button class="btn ' + (inCmp ? 'btn-emerald' : 'btn-soft') + '" data-toggle-cmp="' + h.id + '" style="padding:7px 10px;font-size:12px;">' + (inCmp ? '✓' : '+ Compare') + '</button></div></div>';
+        pop.classList.remove('hidden');
+        document.querySelectorAll('[data-card-id]').forEach(el => el.classList.toggle('card-highlight', el.dataset.cardId === id));
+        document.querySelectorAll('.map-pin').forEach(el => el.classList.toggle('active', el.dataset.pinHome === id));
+      }
+
+      function showMapPopupForDev(devId) {
+        const d = DEV_PINS.find(x => x.id === devId);
+        if (!d) return;
+        const pop = document.getElementById('map-popup');
+        pop.innerHTML = '<div class="p-4"><div class="flex justify-between items-start"><strong class="text-sm text-navy">' + d.name + '</strong><button id="close-map-pop" class="text-xs font-extrabold text-muted">✕</button></div><span class="badge badge-coral mt-2">' + d.status + ' (Illustrative)</span><p class="text-xs text-slate mt-2">' + d.note + '</p></div>';
+        pop.classList.remove('hidden');
+      }
+
+      // ==================== PAGE 2: PROPERTY REPORT ====================
+      function populateReportSelect() {
+        const all = getAllHomes();
+        if (!all[activeReportId]) activeReportId = 'juniper';
+        document.getElementById('report-select').innerHTML = Object.values(all).map(h =>
+          '<option value="' + h.id + '"' + (h.id === activeReportId ? ' selected' : '') + '>' + h.name + ' (' + fmt(h.price) + ')</option>'
+        ).join('');
+      }
+
+      function lifespanBar(label, year, life) {
+        if (!year) {
+          return '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="flex justify-between text-xs font-bold mb-2"><span>' + label + '</span><span>N/A</span></div><div class="bar-track"></div><div class="text-xs text-muted mt-2">Not applicable or not entered.</div></div>';
+        }
+        const age = Math.max(0, 2026 - year);
+        const rem = Math.max(0, life - age);
+        const pct = Math.min(100, Math.round((rem / life) * 100));
+        const col = pct > 50 ? 'var(--emerald)' : (pct > 25 ? 'var(--amber)' : 'var(--coral)');
+        return '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="flex justify-between text-xs font-bold mb-2"><span>' + label + ' (' + year + ')</span><span>~' + rem + ' yrs left</span></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + col + ';"></div></div><div class="text-xs text-muted mt-2">Age: ' + age + ' yrs • Est. life: ' + life + ' yrs</div></div>';
+      }
+
+      function renderReport() {
+        const all = getAllHomes();
+        const h = all[activeReportId] || SAMPLE_HOMES.juniper;
+        activeReportId = h.id;
+        const rep = getRepairsTotal(h);
+        const m = runModel({ price: h.price, repairs: rep, rent: h.rent, appPct: candleOpts.appPct, years: candleOpts.years });
+        const inCmp = getCompareIds().indexOf(h.id) !== -1;
+        document.getElementById('report-cmp-btn').textContent = inCmp ? '✓ Comparing' : '+ Add to Compare';
+        const isBuyer = userMode === 'homebuyer';
+        const filteredAudit = (h.areaAudit || []).filter(c => areaFilter === 'all' || c.group === areaFilter);
+
+        document.getElementById('report-content').innerHTML =
+          // Full-Width Property Photo Banner
+          '<div class="report-banner">' +
+            '<img src="' + getPhotoUrl(h) + '" alt="' + h.name + '" onerror="this.src=\'https://placehold.co/1200x400/0f223d/ffffff?text=' + encodeURIComponent(h.name) + '\'" />' +
+            '<div class="report-banner-overlay">' +
+              '<div class="flex flex-wrap justify-between items-end gap-4">' +
+                '<div>' +
+                  '<span class="badge ' + (h.isSample ? 'badge-coral' : 'badge-emerald') + '" style="background:' + (h.isSample ? 'rgba(240,93,67,0.9)' : 'rgba(5,150,105,0.9)') + ';color:#fff;">' + (h.isSample ? 'Fictional Sample' : 'User-Added Private House') + '</span>' +
+                  '<h2 class="text-3xl font-extrabold mt-2">' + h.name + '</h2>' +
+                  '<p class="text-sm mt-1" style="color:#e2e8f0;">' + (h.type === 'Vacant Land' ? h.lot : h.beds + ' Beds • ' + h.baths + ' Baths • ' + h.sqft.toLocaleString() + ' sq ft • Built ' + (h.yearBuilt || 'N/A') + ' • ' + h.lot) + '</p>' +
+                '</div>' +
+                '<div style="text-align:right;">' +
+                  '<div class="text-3xl font-extrabold text-coral">' + fmt(h.price) + '</div>' +
+                  '<div class="text-xs font-bold" style="color:#e2e8f0;">' + (h.type === 'Vacant Land' ? '$' + (h.price / Math.max(1, h.sqft)).toFixed(2) + '/lot sq ft' : fmt(h.price / Math.max(1, h.sqft)) + '/sq ft') + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          // Prominent In-Page Perspective Switcher
+          '<div class="card p-5" style="border:2px solid rgba(240,93,67,0.35);">' +
+            '<div class="flex flex-wrap items-center justify-between gap-3">' +
+              '<div><div class="text-xs font-extrabold uppercase text-coral">Perspective Switcher</div><h3 class="text-lg font-extrabold text-navy">Evaluating ' + h.name + ' as a ' + (isBuyer ? 'Homebuyer' : 'Real-Estate Investor') + '</h3></div>' +
+              '<div class="flex flex-wrap gap-2 no-print">' +
+                '<button class="btn ' + (isBuyer ? 'btn-navy' : 'btn-soft') + '" data-mode="homebuyer">🏠 Homebuyer View</button>' +
+                '<button class="btn ' + (!isBuyer ? 'btn-coral' : 'btn-soft') + '" data-mode="investor">📈 Investor View</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid-3 mt-4">' +
+              (isBuyer
+                ? '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="text-xs text-muted font-bold">Est. Monthly Housing</div><div class="text-xl font-extrabold text-navy mt-1">' + fmt(m.monthlyHousing) + '/mo</div><div class="text-xs text-muted">P&amp;I + est. TX tax, ins &amp; maint</div></div>' +
+                  '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="text-xs text-muted font-bold">Upfront Cash + Repairs</div><div class="text-xl font-extrabold text-navy mt-1">' + fmt(m.cashInvested) + '</div><div class="text-xs text-muted">Includes ' + fmt(rep) + ' repairs/site prep</div></div>' +
+                  '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="text-xs text-muted font-bold">Flood &amp; Systems</div><div class="text-base font-extrabold text-emerald mt-1">' + h.floodZone + '</div><div class="text-xs text-muted">' + (h.hvacNote || 'Verify on inspection') + '</div></div>'
+                : '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="text-xs text-muted font-bold">Initial Monthly Cash Flow</div><div class="text-xl font-extrabold ' + (m.monthlyCF >= 0 ? 'text-emerald' : 'text-coral') + ' mt-1">' + (m.monthlyCF >= 0 ? '+' : '-') + fmt(Math.abs(m.monthlyCF)) + '/mo</div><div class="text-xs text-muted">At ' + fmt(h.rent) + '/mo est. rent</div></div>' +
+                  '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="text-xs text-muted font-bold">' + candleOpts.years + '-Yr Avg. Annual Return</div><div class="text-xl font-extrabold text-coral mt-1">' + m.aar.toFixed(1) + '%/yr</div><div class="text-xs text-muted">' + (m.totalGain >= 0 ? '+' : '-') + fmt(Math.abs(m.totalGain)) + ' pre-tax gain</div></div>' +
+                  '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="text-xs text-muted font-bold">Rent-Only Payback</div><div class="text-xl font-extrabold text-navy mt-1">' + (isFinite(m.paybackYears) ? m.paybackYears.toFixed(1) + ' yrs' : 'N/A') + '</div><div class="text-xs text-muted">Upfront: ' + fmt(m.cashInvested) + '</div></div>') +
+            '</div>' +
+          '</div>' +
+
+          // Star Rating Formula Breakdown
+          '<div class="card p-5" style="background:var(--navy);color:#fff;">' +
+            '<div class="flex flex-wrap items-center justify-between gap-3">' +
+              renderStars(m.stars, m.label, 28, true) +
+              '<div class="flex gap-2"><span class="badge badge-sky">Fact</span><span class="badge badge-slate">Seller Statement</span><span class="badge badge-amber">Estimate</span></div>' +
+            '</div>' +
+            '<div class="text-xs mt-3" style="color:#cbd5e1;">Exact Star Formula: 1 Base Star + ' + (m.checks.c1 ? '✓' : '✕') + ' Positive Total Return + ' + (m.checks.c2 ? '✓' : '✕') + ' &ge;8% Avg Annual Return + ' + (m.checks.c3 ? '✓' : '✕') + ' Positive Initial Monthly Cash Flow + ' + (m.checks.c4 ? '✓' : '✕') + ' Rent Payback Within Hold (Modeled loss caps at 2★).</div>' +
+          '</div>' +
+
+          // Big-Ticket Lifespan Tracker (4 Bars)
+          '<div class="card p-6">' +
+            '<div class="text-xs font-extrabold uppercase text-coral">Systems &amp; Longevity</div>' +
+            '<h3 class="text-xl font-extrabold text-navy mb-4">Big-Ticket Lifespan Tracker</h3>' +
+            '<div class="grid-4">' +
+              lifespanBar('Roof System', h.roofYear, 25) +
+              lifespanBar('HVAC System', h.hvacYear, 15) +
+              lifespanBar('Water Heater', h.waterYear, 12) +
+              lifespanBar('Exterior / Site', h.extYear, 20) +
+            '</div>' +
+          '</div>' +
+
+          // Live-Editable Renovation / Site-Prep Scenario Table
+          '<div class="card p-6">' +
+            '<div class="text-xs font-extrabold uppercase text-coral">Interactive Scenario Builder</div>' +
+            '<h3 class="text-xl font-extrabold text-navy">Renovation / Site-Prep Cost Scenarios</h3>' +
+            '<p class="text-xs text-muted mb-4">Toggle items, edit dollar amounts, or add a custom repair — upfront cash, monthly cost, and star grade update immediately.</p>' +
+            '<div class="flex flex-col gap-2">' +
+              h.repairs.map((r, idx) =>
+                '<div class="flex flex-wrap items-center justify-between gap-3 p-4" style="background:var(--bg);border-radius:12px;border:1px solid var(--slate-200);">' +
+                  '<label class="flex items-center gap-2 text-sm font-bold" style="cursor:pointer;">' +
+                    '<input type="checkbox" data-rep-toggle="' + idx + '"' + (r.enabled !== false ? ' checked' : '') + ' />' +
+                    '<span style="' + (r.enabled === false ? 'text-decoration:line-through;color:var(--slate-500);' : '') + '">' + r.item + '</span>' +
+                    '<span class="badge ' + (r.tag === 'Seller Statement' ? 'badge-slate' : (r.tag === 'Fact' ? 'badge-sky' : 'badge-amber')) + '">' + (r.tag || 'Estimate') + '</span>' +
+                  '</label>' +
+                  '<div style="width:180px;"><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input type="number" data-rep-cost="' + idx + '" value="' + r.cost + '" class="pp-group-field" /></div></div>' +
+                '</div>'
+              ).join('') +
+            '</div>' +
+            '<div class="flex flex-wrap items-end gap-3 mt-4 p-4 no-print" style="background:var(--bg);border-radius:12px;">' +
+              '<div style="flex:1;min-width:200px;"><label class="pp-label">Add Custom Repair / Upgrade</label><input id="new-rep-item" class="pp-input" placeholder="e.g. New Flooring or Roof Allowance" /></div>' +
+              '<div style="width:170px;"><label class="pp-label">Est. Cost</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="new-rep-cost" type="number" class="pp-group-field" placeholder="5000" /></div></div>' +
+              '<button id="btn-add-rep" class="btn btn-navy" style="height:42px;">+ Add Item</button>' +
+            '</div>' +
+            '<div class="grid-3 mt-4">' +
+              '<div class="card p-4" style="background:var(--coral-soft);border-color:rgba(240,93,67,0.3);box-shadow:none;"><div class="text-xs font-bold text-coral">Selected Repairs / Site Prep</div><div class="text-2xl font-extrabold text-navy mt-1">' + fmt(rep) + '</div></div>' +
+              '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="text-xs font-bold text-muted">Total Upfront Cash</div><div class="text-2xl font-extrabold text-navy mt-1">' + fmt(m.cashInvested) + '</div></div>' +
+              '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="text-xs font-bold text-muted">' + candleOpts.years + '-Yr Modeled Gain/Loss</div><div class="text-2xl font-extrabold ' + (m.totalGain >= 0 ? 'text-emerald' : 'text-coral') + ' mt-1">' + (m.totalGain >= 0 ? '+' : '-') + fmt(Math.abs(m.totalGain)) + '</div></div>' +
+            '</div>' +
+          '</div>' +
+
+          // Interactive Canvas Candlestick Chart
+          '<div class="card p-6">' +
+            '<div class="flex flex-wrap items-center justify-between gap-3 mb-4">' +
+              '<div><div class="text-xs font-extrabold uppercase text-coral">Interactive Scenario Chart</div><h3 class="text-xl font-extrabold text-navy">Functional Candlestick Chart</h3><p class="text-xs text-muted">Hover over any candle for exact Upside, Base, Basis, and Downside values.</p></div>' +
+              '<div class="flex gap-2 no-print">' +
+                '<button class="btn ' + (candleMode === 'scenario' ? 'btn-navy' : 'btn-soft') + '" data-candle-mode="scenario" style="padding:7px 12px;font-size:12px;">5-Year House Scenario Candles</button>' +
+                '<button class="btn ' + (candleMode === 'midland' ? 'btn-navy' : 'btn-soft') + '" data-candle-mode="midland" style="padding:7px 12px;font-size:12px;">Midland Quarterly Index (Illustrative)</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid-12">' +
+              '<div class="col-8"><div class="chart-box"><canvas id="candle-canvas" style="width:100%;height:100%;display:block;cursor:crosshair;"></canvas><div id="candle-tip" class="chart-tooltip hidden"></div></div></div>' +
+              '<div class="col-4 card p-4 flex flex-col gap-3 no-print" style="background:var(--bg);box-shadow:none;">' +
+                '<div class="text-xs font-extrabold uppercase text-navy">Live Chart Controls</div>' +
+                '<div><label class="pp-label">Annual Price Change</label><div class="pp-input-group"><input id="cc-app" type="number" step="0.5" value="' + candleOpts.appPct + '" class="pp-group-field" /><span class="pp-addon pp-addon-r">%</span></div></div>' +
+                '<div><label class="pp-label">Holding Years (1–10)</label><div class="pp-input-group"><input id="cc-yrs" type="number" min="1" max="10" value="' + candleOpts.years + '" class="pp-group-field" /><span class="pp-addon pp-addon-r">yrs</span></div></div>' +
+                '<div><label class="pp-label">Extra Repair Buffer</label><div class="pp-input-group"><span class="pp-addon pp-addon-l">$</span><input id="cc-buf" type="number" value="' + candleOpts.extraRepair + '" class="pp-group-field" /></div></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          // Crystal-Clear Separated Issue Audit (Part A + Part B)
+          '<div class="card p-6">' +
+            '<span class="badge badge-navy">Part A — Inside the Property</span>' +
+            '<h3 class="text-xl font-extrabold text-navy mt-2 mb-3">Physical &amp; Maintenance Issues (House / Lot Only)</h3>' +
+            '<div class="grid-3">' +
+              h.repairs.map((r, i) => '<div class="card p-4" style="background:var(--bg);box-shadow:none;"><div class="flex justify-between"><span class="badge ' + (r.tag === 'Seller Statement' ? 'badge-slate' : (r.tag === 'Fact' ? 'badge-sky' : 'badge-amber')) + '">' + (r.tag || 'Estimate') + '</span><strong class="text-coral text-sm">' + fmt(r.cost) + '</strong></div><div class="font-extrabold text-sm mt-2">' + r.item + '</div><div class="text-xs text-muted mt-1">Status: ' + (r.status || 'Estimated') + '</div></div>').join('') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card p-6">' +
+            '<div class="flex flex-wrap items-end justify-between gap-3 mb-4">' +
+              '<div><span class="badge badge-coral">Part B — Around the Property</span><h3 class="text-xl font-extrabold text-navy mt-2">8-Card Area, Public Safety &amp; Risk Audit</h3></div>' +
+              '<div class="flex flex-wrap gap-2 no-print">' +
+                '<button class="btn ' + (areaFilter === 'all' ? 'btn-navy' : 'btn-soft') + '" data-area-filter="all" style="padding:6px 11px;font-size:12px;">All (8)</button>' +
+                '<button class="btn ' + (areaFilter === 'safety' ? 'btn-coral' : 'btn-soft') + '" data-area-filter="safety" style="padding:6px 11px;font-size:12px;">Safety, Flood &amp; Traffic</button>' +
+                '<button class="btn ' + (areaFilter === 'growth' ? 'btn-navy' : 'btn-soft') + '" data-area-filter="growth" style="padding:6px 11px;font-size:12px;">Growth &amp; Zoning</button>' +
+                '<button class="btn ' + (areaFilter === 'living' ? 'btn-emerald' : 'btn-soft') + '" data-area-filter="living" style="padding:6px 11px;font-size:12px;">Schools, Taxes &amp; Utilities</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              filteredAudit.map(c =>
+                '<div class="card p-4" style="background:var(--bg);box-shadow:none;">' +
+                  '<div class="flex justify-between items-start gap-2 mb-3"><div class="font-extrabold text-sm text-navy">(' + c.num + ') ' + c.title + '</div><span class="badge ' + (c.risk.indexOf('Low') !== -1 ? 'badge-emerald' : (c.risk.indexOf('Higher') !== -1 ? 'badge-coral' : 'badge-sky')) + '">' + c.risk + '</span></div>' +
+                  '<div class="flex flex-col gap-2 text-xs">' +
+                    '<div class="card p-3" style="box-shadow:none;padding:8px 10px;"><strong>What this checks:</strong> ' + c.checks + '</div>' +
+                    '<div class="card p-3" style="box-shadow:none;padding:8px 10px;"><strong>Details for this property:</strong> ' + c.details + '</div>' +
+                    '<div class="card p-3" style="box-shadow:none;padding:8px 10px;"><strong>Why it matters:</strong> ' + c.matters + '</div>' +
+                    '<div class="card p-3 flex items-center justify-between gap-2" style="background:var(--sky-soft);border-color:var(--sky-border);box-shadow:none;padding:8px 10px;"><span><strong>Official Primary Source (No Scraping):</strong> ' + c.sourceName + '</span><a href="' + c.url + '" target="_blank" rel="noopener noreferrer" class="text-coral font-extrabold no-print">Open &nearr;</a></div>' +
+                  '</div>' +
+                '</div>'
+              ).join('') +
+            '</div>' +
+          '</div>' +
+
+          // Buyer Questions Checklist
+          '<div class="card p-6">' +
+            '<div class="text-xs font-extrabold uppercase text-coral">Due Diligence</div>' +
+            '<h3 class="text-xl font-extrabold text-navy mb-3">Buyer Questions to Investigate</h3>' +
+            '<div class="grid-2">' +
+              (h.checklist || []).map((q, i) => '<label class="card p-3 flex items-start gap-2 text-sm" style="background:var(--bg);box-shadow:none;cursor:pointer;"><input type="checkbox" data-chk-key="' + h.id + '_' + i + '"' + (checkedSet[h.id + '_' + i] ? ' checked' : '') + ' style="margin-top:3px;" /><span>' + q + '</span></label>').join('') +
+            '</div>' +
+          '</div>';
+
+        drawCandles();
+      }
+
+      // ==================== CANVAS CANDLESTICK ENGINE ====================
+      function drawCandles() {
+        const canvas = document.getElementById('candle-canvas');
+        if (!canvas || !canvas.parentElement) return;
+        const h = getAllHomes()[activeReportId] || SAMPLE_HOMES.juniper;
+        const data = [];
+        if (candleMode === 'scenario') {
+          const rep = getRepairsTotal(h) + (Number(candleOpts.extraRepair) || 0);
+          const basis = h.price + rep;
+          const yrs = Math.min(10, Math.max(1, Number(candleOpts.years) || 5));
+          for (let y = 1; y <= yrs; y++) {
+            const base = h.price * Math.pow(1 + candleOpts.appPct / 100, y) + rep * 0.65;
+            const up = h.price * Math.pow(1 + (candleOpts.appPct + 2.5) / 100, y) + rep * 1.1;
+            const down = h.price * Math.pow(1 + Math.max(-1, candleOpts.appPct - 3.5) / 100, y) - Math.max(4000, rep * 0.35);
+            data.push({ label: 'Yr ' + y, open: basis, close: base, high: Math.max(up, base, basis), low: Math.min(down, base, basis) });
+          }
+        } else {
+          data.push(
+            { label: 'Q1 25', open: 282000, close: 289000, high: 305000, low: 271000 },
+            { label: 'Q2 25', open: 289000, close: 296000, high: 314000, low: 279000 },
+            { label: 'Q3 25', open: 296000, close: 293000, high: 311000, low: 280000 },
+            { label: 'Q4 25', open: 293000, close: 301000, high: 318000, low: 284000 },
+            { label: 'Q1 26', open: 301000, close: 306000, high: 324000, low: 290000 },
+            { label: 'Q2 26', open: 306000, close: 312000, high: 330000, low: 295000 }
+          );
+        }
+
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(260, rect.width - 16);
+        const ch = Math.max(200, rect.height - 16);
+        canvas.width = w * dpr;
+        canvas.height = ch * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, ch);
+
+        const minV = Math.min.apply(null, data.map(d => d.low)) * 0.96;
+        const maxV = Math.max.apply(null, data.map(d => d.high)) * 1.04;
+        const pad = { l: 54, r: 14, t: 14, b: 26 };
+        const plotW = w - pad.l - pad.r;
+        const plotH = ch - pad.t - pad.b;
+        const mapY = (v) => pad.t + plotH - ((v - minV) / Math.max(1, maxV - minV)) * plotH;
+
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.font = '600 11px sans-serif'; ctx.fillStyle = '#64748b';
+        for (let g = 0; g <= 4; g++) {
+          const y = pad.t + (plotH / 4) * g;
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillText('$' + Math.round((maxV - ((maxV - minV) / 4) * g) / 1000) + 'k', 4, y + 4);
+        }
+
+        candleBoxes = [];
+        const step = plotW / data.length;
+        const bw = Math.min(34, Math.max(12, step * 0.44));
+        data.forEach((c, i) => {
+          const cx = pad.l + step * i + step / 2;
+          const col = c.close >= c.open ? '#10b981' : '#f05d43';
+          ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(cx, mapY(c.high)); ctx.lineTo(cx, mapY(c.low)); ctx.stroke();
+          const yT = mapY(Math.max(c.open, c.close));
+          const yB = mapY(Math.min(c.open, c.close));
+          ctx.fillRect(cx - bw / 2, yT, bw, Math.max(4, yB - yT));
+          ctx.fillStyle = '#0f223d'; ctx.textAlign = 'center'; ctx.fillText(c.label, cx, ch - 6); ctx.textAlign = 'left';
+          candleBoxes.push({ x1: cx - step / 2, x2: cx + step / 2, cx, c });
+        });
+
+        const tip = document.getElementById('candle-tip');
+        canvas.onmousemove = function (ev) {
+          const r = canvas.getBoundingClientRect();
+          const mx = ev.clientX - r.left;
+          const hit = candleBoxes.find(b => mx >= b.x1 && mx <= b.x2);
+          if (!hit) { tip.classList.add('hidden'); return; }
+          const c = hit.c;
+          tip.innerHTML = '<div class="font-extrabold text-coral mb-1">' + c.label + '</div>' +
+            '<div class="flex justify-between gap-3"><span>Upside/High:</span><strong>' + fmt(c.high) + '</strong></div>' +
+            '<div class="flex justify-between gap-3"><span>Base/Close:</span><strong>' + fmt(c.close) + '</strong></div>' +
+            '<div class="flex justify-between gap-3"><span>Basis/Open:</span><strong>' + fmt(c.open) + '</strong></div>' +
+            '<div class="flex justify-between gap-3"><span>Downside/Low:</span><strong>' + fmt(c.low) + '</strong></div>';
+          tip.classList.remove('hidden');
+          tip.style.left = Math.min(r.width - 195, Math.max(8, hit.cx - 90)) + 'px';
+          tip.style.top = '10px';
+        };
+        canvas.onmouseleave = function () { tip.classList.add('hidden'); };
+      }
+
+      // ==================== PAGE 3: COMPARE HOMES ====================
+      function gradeVals(vals, higherBetter, tol) {
+        const mx = Math.max.apply(null, vals);
+        const mn = Math.min.apply(null, vals);
+        if (mx - mn <= tol) return vals.map(() => 'EVEN');
+        const best = higherBetter ? mx : mn;
+        const worst = higherBetter ? mn : mx;
+        return vals.map(v => Math.abs(v - best) <= tol ? 'BETTER' : (Math.abs(v - worst) <= tol ? 'WORSE' : 'EVEN'));
+      }
+      function vBadge(v) {
+        if (v === 'BETTER') return '<span class="badge badge-emerald">BETTER</span>';
+        if (v === 'WORSE') return '<span class="badge badge-coral">WORSE</span>';
+        return '<span class="badge badge-slate">EVEN</span>';
+      }
+
+      function renderCompare() {
+        const all = getAllHomes();
+        const ids = getCompareIds();
+        document.getElementById('compare-picker').innerHTML =
+          '<span class="text-xs font-extrabold uppercase text-muted">Pick up to 3:</span>' +
+          Object.values(all).map(h => {
+            const on = ids.indexOf(h.id) !== -1;
+            return '<button class="btn ' + (on ? 'btn-navy' : 'btn-soft') + '" data-toggle-cmp="' + h.id + '" style="padding:6px 12px;font-size:12px;">' + (on ? '✓ ' : '+ ') + h.name + '</button>';
+          }).join('');
+
+        const out = document.getElementById('compare-output');
+        if (ids.length < 2) {
+          out.innerHTML = '<div class="card p-6" style="text-align:center;"><p class="text-sm font-bold text-slate">Select at least 2 properties above to compare side-by-side.</p></div>';
+          return;
+        }
+
+        const items = ids.map(id => {
+          const h = all[id];
+          const rep = getRepairsTotal(h);
+          const m = runModel({ price: h.price, repairs: rep, rent: h.rent, years: 4 });
+          return { h, rep, m, ppsf: h.price / Math.max(1, h.sqft) };
+        });
+
+        const byGain = items.slice().sort((a, b) => b.m.totalGain - a.m.totalGain);
+        const flipGap = Math.max(0, byGain[0].m.totalGain - byGain[1].m.totalGain);
+
+        const cats = [
+          { title: '1. Price & Value', v: gradeVals(items.map(x => x.ppsf), false, 10), vals: items.map(x => fmt(x.h.price) + ' (' + (x.h.type === 'Vacant Land' ? x.h.lot : fmt(x.ppsf) + '/sq ft') + ')'), why: 'Lower price per square foot can provide stronger entry value when condition is similar.' },
+          { title: '2. Upfront Repairs & Condition', v: gradeVals(items.map(x => x.rep), false, 1500), vals: items.map(x => fmt(x.rep) + ' est. work'), why: 'Smaller immediate repair budgets reduce contractor delays and surprise overruns.' },
+          { title: userMode === 'homebuyer' ? '3. Monthly Affordability' : '3. Monthly Rental Cash Flow', v: userMode === 'homebuyer' ? gradeVals(items.map(x => x.m.monthlyHousing), false, 75) : gradeVals(items.map(x => x.m.monthlyCF), true, 75), vals: items.map(x => userMode === 'homebuyer' ? fmt(x.m.monthlyHousing) + '/mo' : (x.m.monthlyCF >= 0 ? '+' : '-') + fmt(Math.abs(x.m.monthlyCF)) + '/mo'), why: userMode === 'homebuyer' ? 'Lower monthly housing preserves a healthier household cushion.' : 'Higher monthly cash flow reduces out-of-pocket holding risk.' },
+          { title: '4. 4-Year Projected Equity & Return', v: gradeVals(items.map(x => x.m.aar), true, 0.8), vals: items.map(x => x.m.aar.toFixed(1) + '%/yr • ' + x.m.stars + '/5 ★'), why: 'Compares modeled 4-year equity + cash flow return under identical assumptions.' },
+          { title: '5. Flood & Area Risk Profile', v: gradeVals(items.map(x => x.h.areaRisk || 2), false, 0), vals: items.map(x => x.h.floodZone), why: 'Zone X avoids mandatory flood insurance; Zone AE borders require survey verification.' },
+          { title: '6. Renovation Flexibility', v: gradeVals(items.map(x => x.m.cashInvested), false, 3000), vals: items.map(x => fmt(x.m.cashInvested) + ' upfront cash'), why: 'Lower total cash required upfront leaves more room in your budget for future upgrades.' }
+        ];
+
+        const pts = items.map(() => 0);
+        cats.forEach(c => c.v.forEach((ver, i) => { if (ver === 'BETTER') pts[i] += 2; else if (ver === 'EVEN') pts[i] += 1; }));
+        const ranked = items.map((it, i) => ({ it, p: pts[i] })).sort((a, b) => b.p - a.p);
+
+        out.innerHTML =
+          '<div class="card p-5" style="background:var(--emerald-soft);border:2px solid rgba(16,185,129,0.45);">' +
+            '<div class="flex flex-wrap justify-between items-center gap-2"><span class="badge badge-emerald" style="background:var(--emerald-dark);color:#fff;">★ Overall Verdict (' + (userMode === 'homebuyer' ? 'Homebuyer' : 'Investor') + ' View): ' + ranked[0].it.h.name + '</span><span class="text-xs font-extrabold text-navy">' + ranked.map(r => r.it.h.name + ': ' + r.p + ' pts').join(' • ') + '</span></div>' +
+            '<p class="text-sm text-navy mt-2"><strong>Repair-Cost Flip Threshold:</strong> On 4-year total return, <strong>' + byGain[0].h.name + '</strong> leads <strong>' + byGain[1].h.name + '</strong> by <strong>' + fmt(flipGap) + '</strong>. Adding more than <strong>' + fmt(flipGap) + '</strong> in surprise repairs to ' + byGain[0].h.name + ' would flip #1 and #2.</p>' +
+          '</div>' +
+
+          '<div class="grid-2">' +
+            cats.map(c => '<div class="card p-5"><h4 class="text-base font-extrabold text-navy mb-3">' + c.title + '</h4><div class="flex flex-col gap-2">' +
+              items.map((it, i) => '<div class="flex justify-between items-center gap-2 p-3" style="background:var(--bg);border-radius:10px;"><div><div class="text-sm font-extrabold">' + it.h.name + '</div><div class="text-xs text-slate">' + c.vals[i] + '</div></div>' + vBadge(c.v[i]) + '</div>').join('') +
+              '</div><p class="text-xs text-slate mt-3"><strong>Why:</strong> ' + c.why + '</p></div>').join('') +
+          '</div>' +
+
+          '<div class="grid-3">' +
+            items.map((it, i) => {
+              const wins = cats.filter(c => c.v[i] === 'BETTER').map(c => c.title.replace(/^\d+\.\s*/, ''));
+              const losses = cats.filter(c => c.v[i] === 'WORSE').map(c => c.title.replace(/^\d+\.\s*/, ''));
+              return '<div class="card p-5 flex flex-col gap-3"><div class="flex justify-between"><strong>' + it.h.name + '</strong><strong class="text-coral">' + fmt(it.h.price) + '</strong></div>' +
+                '<div class="p-3 text-xs" style="background:var(--emerald-soft);border-radius:10px;"><strong class="text-emerald">Choose This Home If:</strong> ' + (wins.length ? 'You prioritize ' + wins.slice(0, 2).join(' & ') + '.' : 'You want a balanced middle-ground choice.') + '</div>' +
+                '<div class="p-3 text-xs" style="background:var(--coral-soft);border-radius:10px;"><strong class="text-coral">Watch Out If:</strong> ' + (losses.length ? 'You want to avoid weaker marks in ' + losses.slice(0, 2).join(' & ') + '.' : 'No major category losses — still verify inspections.') + '</div>' +
+                '<button class="btn btn-navy no-print" data-open-report="' + it.h.id + '">Open Full Report &rarr;</button></div>';
+            }).join('') +
+          '</div>' +
+
+          '<div class="card p-5" style="overflow-x:auto;"><h3 class="text-lg font-extrabold text-navy mb-3">Full Side-by-Side Numbers Table</h3><table><thead><tr><th>Metric</th>' +
+            items.map(x => '<th>' + x.h.name + '</th>').join('') + '</tr></thead><tbody>' +
+            '<tr><td><strong>Asking Price</strong></td>' + items.map(x => '<td>' + fmt(x.h.price) + '</td>').join('') + '</tr>' +
+            '<tr><td><strong>Est. Repairs / Site Prep</strong></td>' + items.map(x => '<td>' + fmt(x.rep) + '</td>').join('') + '</tr>' +
+            '<tr><td><strong>Upfront Cash Needed</strong></td>' + items.map(x => '<td>' + fmt(x.m.cashInvested) + '</td>').join('') + '</tr>' +
+            '<tr><td><strong>Est. Monthly Housing</strong></td>' + items.map(x => '<td>' + fmt(x.m.monthlyHousing) + '/mo</td>').join('') + '</tr>' +
+            '<tr><td><strong>Est. Rent &amp; Cash Flow</strong></td>' + items.map(x => '<td>' + fmt(x.h.rent) + '/mo (' + (x.m.monthlyCF >= 0 ? '+' : '-') + fmt(Math.abs(x.m.monthlyCF)) + ')</td>').join('') + '</tr>' +
+            '<tr><td><strong>4-Yr ROI &amp; Stars</strong></td>' + items.map(x => '<td>' + x.m.stars + '/5 ★ (' + x.m.aar.toFixed(1) + '%/yr)</td>').join('') + '</tr>' +
+            '<tr><td><strong>Flood Zone</strong></td>' + items.map(x => '<td>' + x.h.floodZone + '</td>').join('') + '</tr>' +
+          '</tbody></table></div>';
+      }
+
+      // ==================== PAGE 4: CALCULATORS ====================
+      function populateCalcLoader() {
+        document.getElementById('calc-load-prop').innerHTML = '<option value="">Select a property to auto-fill...</option>' +
+          Object.values(getAllHomes()).map(h => '<option value="' + h.id + '">' + h.name + ' (' + fmt(h.price) + ')</option>').join('');
+      }
+      function calcBudget() {
+        const val = (id) => Number(document.getElementById(id).value) || 0;
+        const price = val('b-price'), downPct = val('b-down'), rate = val('b-rate'), term = Math.max(1, val('b-term'));
+        const tax = val('b-tax'), ins = val('b-ins'), hoa = val('b-hoa'), maint = val('b-maint');
+        const rep = val('b-repairs'), close = val('b-close'), net = val('b-net'), other = val('b-other'), save = val('b-save');
+        const pi = calcPI(Math.max(0, price * (1 - downPct / 100)), rate, term);
+        const total = pi + tax + ins + hoa + maint;
+        const cash = price * (downPct / 100) + rep + close;
+        const cushion = net - total - other - save;
+        const pct = net > 0 ? Math.round((total / net) * 100) : 0;
+
+        document.getElementById('ob-total').textContent = fmt(total) + '/mo';
+        document.getElementById('ob-pi').textContent = fmt(pi);
+        document.getElementById('ob-ti').textContent = fmt(tax + ins);
+        document.getElementById('ob-hm').textContent = fmt(hoa + maint);
+        document.getElementById('ob-cash').textContent = fmt(cash);
+        document.getElementById('ob-status').innerHTML = '<span class="badge ' + (pct <= 33 ? 'badge-emerald' : (pct <= 45 ? 'badge-amber' : 'badge-coral')) + '">' + pct + '% of take-home pay (' + (pct <= 33 ? 'Comfortable' : (pct <= 45 ? 'Moderate Stretch' : 'Tight Budget')) + ')</span>';
+        const cEl = document.getElementById('ob-cushion');
+        cEl.textContent = (cushion >= 0 ? '+' : '-') + fmt(Math.abs(cushion)) + '/mo';
+        cEl.style.color = cushion >= 0 ? 'var(--emerald-dark)' : 'var(--coral)';
+      }
+      function calcInvest() {
+        const val = (id) => Number(document.getElementById(id).value) || 0;
+        const m = runModel({
+          price: val('i-price'), downPct: val('i-down'), rate: val('i-rate'), repairs: val('i-repairs'),
+          close: val('i-close'), rent: val('i-rent'), vacPct: val('i-vac'), otherMo: val('i-other'),
+          appPct: val('i-app'), years: Math.max(1, val('i-years')), sellPct: val('i-sell')
+        });
+        document.getElementById('oi-stars').innerHTML = renderStars(m.stars, m.label, 26, true);
+        document.getElementById('oi-cash').textContent = fmt(m.cashInvested);
+        document.getElementById('oi-cf').textContent = (m.monthlyCF >= 0 ? '+' : '-') + fmt(Math.abs(m.monthlyCF)) + '/mo';
+        document.getElementById('oi-bal').textContent = fmt(m.remBal);
+        document.getElementById('oi-sale').textContent = fmt(m.salePrice);
+        document.getElementById('oi-netsale').textContent = fmt(m.netSale);
+        document.getElementById('oi-gain').textContent = (m.totalGain >= 0 ? '+' : '-') + fmt(Math.abs(m.totalGain));
+        document.getElementById('oi-aar').textContent = m.aar.toFixed(1) + '%/yr';
+        document.getElementById('oi-payback').textContent = isFinite(m.paybackYears) ? m.paybackYears.toFixed(1) + ' yrs' : 'Not recovered from rent';
+      }
+
+      // ==================== PRIVATE HOME CREATION ====================
+      function createPrivateHome(cfg) {
+        const id = 'user_' + Date.now();
+        const pos = QUAD_POS[cfg.quad] || QUAD_POS.Central;
+        const jx = Math.round((Math.random() - 0.5) * 10);
+        const jy = Math.round((Math.random() - 0.5) * 10);
+        return {
+          id, isSample: false, name: cfg.name, type: cfg.type || 'House',
+          defaultPhoto: cfg.type === 'Vacant Land' ? 'cb3fa261.jpeg' : 'ac5d3275.jpeg',
+          price: Number(cfg.price) || 0, sqft: Number(cfg.sqft) || 1850,
+          beds: Number(cfg.beds) || 0, baths: Number(cfg.baths) || 0,
+          yearBuilt: Number(cfg.yearBuilt) || null,
+          lot: cfg.type === 'Vacant Land' ? (Number(cfg.sqft || 43560) / 43560).toFixed(2) + ' acres' : 'Residential lot',
+          roofYear: Number(cfg.roofYear) || null,
+          hvacYear: Number(cfg.hvacYear) || null,
+          waterYear: null, extYear: null,
+          hvacNote: cfg.systems || 'Verify during inspection',
+          rent: Number(cfg.rent) || 0,
+          x: Math.min(88, Math.max(12, pos.x + jx)),
+          y: Math.min(88, Math.max(12, pos.y + jy)),
+          floodZone: cfg.flood || 'Verify Official Record',
+          areaRisk: (cfg.flood || '').indexOf('AE') !== -1 ? 3 : ((cfg.flood || '').indexOf('Zone X') !== -1 ? 1 : 2),
+          repairs: [{ item: 'Estimated Repairs / Updates', cost: Number(cfg.repairs) || 0, enabled: true, tag: 'Estimate', status: 'User Entered' }],
+          areaAudit: buildAreaAudit(cfg.name, { flood: cfg.flood, safety: cfg.safety, permits: cfg.permits, zoning: cfg.zoning }),
+          checklist: [
+            'Verify exact FEMA Flood Zone on msc.fema.gov.',
+            'Check City of Midland Official Crime Data for objective 12-month data.',
+            'Order a licensed general home inspection.',
+            'Get 2+ contractor quotes to validate estimated repair costs.',
+            'Verify official property taxes on midcad.org.'
+          ]
+        };
+      }
+
+      function renderSavedDrafts() {
+        const list = getUserHomes();
+        const box = document.getElementById('saved-drafts-list');
+        if (!list.length) {
+          box.innerHTML = '<div class="text-sm text-muted">No private homes saved yet. Use the 3-step form above or Quick-Add Real House.</div>';
+          return;
+        }
+        box.innerHTML = list.map(h =>
+          '<div class="flex flex-wrap items-center justify-between gap-2 p-3" style="background:var(--bg);border-radius:12px;">' +
+            '<div><strong class="text-sm">' + h.name + '</strong> <span class="text-xs text-coral font-bold">' + fmt(h.price) + '</span> <span class="text-xs text-muted">• ' + h.type + '</span></div>' +
+            '<div class="flex gap-2"><button class="btn btn-navy" data-open-report="' + h.id + '" style="padding:6px 10px;font-size:12px;">Open Report</button><button class="btn btn-soft" data-delete-home="' + h.id + '" style="padding:6px 10px;font-size:12px;">Delete</button></div>' +
+          '</div>'
+        ).join('');
+      }
+
+      // ==================== LIVE PORCH POP ASSISTANT (ZERO THIRD-PARTY BRANDING) ====================
+      function updateAssistantContext() {
+        const h = getAllHomes()[activeReportId] || SAMPLE_HOMES.juniper;
+        document.getElementById('asst-context').textContent = 'Context: ' + h.name + ' • ' + (userMode === 'homebuyer' ? 'Homebuyer View' : 'Investor View');
+      }
+
+      function renderAssistantChips() {
+        const chips = userMode === 'homebuyer'
+          ? [
+              'What are the biggest hidden risks on this home?',
+              'How much monthly cushion do I need?',
+              'What should I verify with Midland public records?',
+              'Compare my shortlisted homes'
+            ]
+          : [
+              'Explain the star grade and payback math',
+              'What are the biggest hidden risks on this home?',
+              'What should I verify with Midland public records?',
+              'Compare my shortlisted homes'
+            ];
+        document.getElementById('asst-chips').innerHTML = chips.map(c =>
+          '<button class="btn btn-soft asst-chip" style="padding:5px 10px;font-size:11px;">' + c + '</button>'
+        ).join('');
+      }
+
+      function localFallbackReply(q) {
+        const lq = q.toLowerCase();
+        const all = getAllHomes();
+        const h = all[activeReportId] || SAMPLE_HOMES.juniper;
+        const rep = getRepairsTotal(h);
+        const m = runModel({ price: h.price, repairs: rep, rent: h.rent, years: 4 });
+
+        if (lq.indexOf('star') !== -1 || lq.indexOf('payback') !== -1) {
+          return '<strong>Star Rating (' + m.stars + '/5 ' + m.label + '):</strong> Starts at 1 base star, plus +1 each for positive total return, &ge;8% avg annual return, positive monthly cash flow, and rent payback within the hold period. A modeled loss caps the score at 2 stars. Rent-only payback here is ' + (isFinite(m.paybackYears) ? m.paybackYears.toFixed(1) + ' years' : 'not recovered from rent alone') + '.';
+        }
+        if (lq.indexOf('midland') !== -1 || lq.indexOf('public') !== -1 || lq.indexOf('flood') !== -1 || lq.indexOf('safety') !== -1) {
+          return '<strong>Zero-Scraping Public Records:</strong> Always verify directly with primary sources: <strong>FEMA Flood Map</strong> (flood zone), <strong>MCAD</strong> (official property taxes &amp; sq ft), <strong>City of Midland GeoStation GIS</strong> (zoning &amp; schools), <strong>PermitMidland</strong> (nearby construction), and <strong>City of Midland Official Crime Data</strong> (objective 12-month incident maps).';
+        }
+        if (lq.indexOf('risk') !== -1) {
+          return '<strong>Key Risks to Check on ' + h.name + ':</strong> Modeled upfront repairs are <strong>' + fmt(rep) + '</strong> (Estimate), flood status is <strong>' + h.floodZone + '</strong>, and systems note is <strong>' + (h.hvacNote || 'verify on inspection') + '</strong>. Always verify physical condition with a licensed inspector.';
+        }
+        if (lq.indexOf('compare') !== -1) {
+          const names = getCompareIds().map(id => all[id] ? all[id].name : '').filter(Boolean).join(' vs. ');
+          return '<strong>Your Shortlist:</strong> ' + (names || 'None selected yet') + '. Open <strong>Compare Homes</strong> for the 6-category BETTER / WORSE / EVEN breakdown and Repair-Cost Flip Threshold.';
+        }
+        return '<strong>' + h.name + ' (' + (userMode === 'homebuyer' ? 'Homebuyer' : 'Investor') + ' View):</strong> Asking <strong>' + fmt(h.price) + '</strong>, modeled monthly housing <strong>' + fmt(m.monthlyHousing) + '/mo</strong> (Estimate), upfront repairs <strong>' + fmt(rep) + '</strong>, est. rent <strong>' + fmt(h.rent) + '/mo</strong>, and 4-yr modeled ROI <strong>' + m.aar.toFixed(1) + '%/yr (' + m.stars + '/5 ★)</strong>.';
+      }
+
+      async function fetchLiveAssistantReply(userText) {
+        const all = getAllHomes();
+        const h = all[activeReportId] || SAMPLE_HOMES.juniper;
+        const rep = getRepairsTotal(h);
+        const m = runModel({ price: h.price, repairs: rep, rent: h.rent, years: 4 });
+        const cmpNames = getCompareIds().map(id => all[id] ? all[id].name + ' (' + fmt(all[id].price) + ')' : '').filter(Boolean).join(', ');
+
+        const systemPrompt =
+          'You are the Porch Pop Assistant, a helpful, plain-English real-estate guide built into Porch Pop. ' +
+          'NEVER mention Gemini, Google, ChatGPT, OpenAI, or any third-party AI provider. ' +
+          'Always clearly distinguish between Facts, Seller Statements, and Estimates. Keep answers concise (3-5 sentences), practical, and Fair-Housing safe (never give subjective neighborhood safety grades; point to official public portals like FEMA, MCAD, City of Midland GeoStation GIS, PermitMidland, and Midland Official Crime Data).';
+
+        const contextBlock =
+          'Active Mode: ' + (userMode === 'homebuyer' ? 'Homebuyer View' : 'Investor View') + '\n' +
+          'Current Property: ' + h.name + ' (' + (h.isSample ? 'Fictional Sample' : 'Private User-Added') + ')\n' +
+          'Price: ' + fmt(h.price) + ' | Type: ' + h.type + ' | SqFt: ' + h.sqft + ' | Built: ' + (h.yearBuilt || 'N/A') + '\n' +
+          'Est. Repairs/Site Prep: ' + fmt(rep) + ' | Est. Monthly Housing: ' + fmt(m.monthlyHousing) + '/mo | Upfront Cash: ' + fmt(m.cashInvested) + '\n' +
+          'Est. Monthly Rent: ' + fmt(h.rent) + '/mo | Monthly Cash Flow: ' + fmt(m.monthlyCF) + '/mo | 4-Yr Avg Return: ' + m.aar.toFixed(1) + '%/yr | Star Grade: ' + m.stars + '/5 (' + m.label + ')\n' +
+          'Flood Zone: ' + h.floodZone + ' | Systems: ' + (h.hvacNote || 'N/A') + '\n' +
+          'Comparison Shortlist: ' + (cmpNames || 'None') + '\n\nUser Question: ' + userText;
+
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ parts: [{ text: contextBlock }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] }
+        };
+
+        const delays = [1000, 2000, 4000];
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            const resp = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (text) {
+                return text
+                  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                  .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                  .replace(/\n/g, '<br>');
+              }
+            }
+          } catch (err) {
+            // Silent retry with backoff
+          }
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          }
+        }
+        return localFallbackReply(userText);
+      }
+
+      async function sendAssistantQuestion(q) {
+        if (!q) return;
+        const box = document.getElementById('asst-messages');
+        const safeQ = q.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        box.innerHTML += '<div class="card p-3 text-xs font-bold" style="background:var(--navy);color:#fff;margin-left:32px;box-shadow:none;">' + safeQ + '</div>';
+        const loaderId = 'asst-load-' + Date.now();
+        box.innerHTML += '<div id="' + loaderId + '" class="card p-3 text-xs text-muted" style="background:var(--bg);margin-right:24px;box-shadow:none;"><span class="typing-dots"><span></span><span></span><span></span></span> Thinking...</div>';
+        box.scrollTop = box.scrollHeight;
+
+        const replyHtml = await fetchLiveAssistantReply(q);
+        const loader = document.getElementById(loaderId);
+        if (loader) {
+          loader.className = 'card p-3 text-sm';
+          loader.innerHTML = replyHtml;
+        }
+        box.scrollTop = box.scrollHeight;
+      }
+
+      // ==================== GLOBAL EVENT DELEGATION ====================
+      document.addEventListener('click', function (e) {
+        const t = e.target;
+
+        const upBtn = t.closest('[data-upload-photo]');
+        if (upBtn) {
+          e.stopPropagation();
+          uploadTarget = upBtn.dataset.uploadPhoto;
+          const inp = document.getElementById('photo-uploader');
+          inp.value = '';
+          inp.click();
+          return;
+        }
+
+        const repBtn = t.closest('[data-open-report]');
+        if (repBtn) {
+          activeReportId = repBtn.dataset.openReport;
+          switchPage('report');
+          return;
+        }
+
+        const cmpBtn = t.closest('[data-toggle-cmp]');
+        if (cmpBtn) {
+          const id = cmpBtn.dataset.toggleCmp;
+          let ids = getCompareIds();
+          if (ids.indexOf(id) !== -1) {
+            ids = ids.filter(x => x !== id);
+            saveCompareIds(ids);
+            showToast('Removed from Compare Homes');
+          } else {
+            if (ids.length >= 3) { showToast('Compare holds up to 3 homes. Remove one first.'); return; }
+            ids.push(id);
+            saveCompareIds(ids);
+            showToast('Added to Compare Homes!');
+          }
+          if (currentPage === 'home') renderBrowse();
+          if (currentPage === 'compare') renderCompare();
+          if (currentPage === 'report') renderReport();
+          return;
+        }
+
+        const navBtn = t.closest('[data-nav]');
+        if (navBtn) { switchPage(navBtn.dataset.nav); return; }
+
+        const modeBtn = t.closest('[data-mode]');
+        if (modeBtn) { setMode(modeBtn.dataset.mode); return; }
+
+        if (t.closest('[data-open-assistant]')) {
+          updateAssistantContext();
+          renderAssistantChips();
+          document.getElementById('asst-backdrop').classList.remove('hidden');
+          document.getElementById('asst-drawer').classList.remove('hidden');
+          return;
+        }
+
+        const bv = t.closest('[data-bview]');
+        if (bv) {
+          browseView = bv.dataset.bview;
+          document.querySelectorAll('[data-bview]').forEach(b => {
+            b.className = 'btn ' + (b.dataset.bview === browseView ? 'btn-navy' : 'btn-soft');
+          });
+          renderBrowse();
+          return;
+        }
+
+        const tf = t.closest('[data-type-filter]');
+        if (tf) {
+          typeFilter = tf.dataset.typeFilter;
+          document.querySelectorAll('[data-type-filter]').forEach(b => {
+            b.className = 'btn ' + (b.dataset.typeFilter === typeFilter ? 'btn-navy' : 'btn-soft');
+          });
+          renderBrowse();
+          return;
+        }
+
+        const ly = t.closest('[data-layer]');
+        if (ly) {
+          const k = ly.dataset.layer;
+          mapLayers[k] = !mapLayers[k];
+          ly.className = 'btn ' + (mapLayers[k] ? (k === 'land' ? 'btn-emerald' : (k === 'dev' ? 'btn-coral' : 'btn-navy')) : 'btn-soft');
+          renderBrowse();
+          return;
+        }
+
+        const pinH = t.closest('[data-pin-home]');
+        if (pinH) { showMapPopupForHome(pinH.dataset.pinHome); return; }
+        const pinD = t.closest('[data-pin-dev]');
+        if (pinD) { showMapPopupForDev(pinD.dataset.pinDev); return; }
+        if (t.id === 'close-map-pop') { document.getElementById('map-popup').classList.add('hidden'); return; }
+
+        const af = t.closest('[data-area-filter]');
+        if (af) { areaFilter = af.dataset.areaFilter; renderReport(); return; }
+
+        const cm = t.closest('[data-candle-mode]');
+        if (cm) { candleMode = cm.dataset.candleMode; renderReport(); return; }
+
+        if (t.id === 'btn-add-rep') {
+          const itemEl = document.getElementById('new-rep-item');
+          const costEl = document.getElementById('new-rep-cost');
+          const item = (itemEl.value || '').trim();
+          const cost = Math.max(0, Number(costEl.value) || 0);
+          if (!item) { showToast('Enter a repair or upgrade description first.'); return; }
+          const h = getAllHomes()[activeReportId];
+          h.repairs.push({ item, cost, enabled: true, tag: 'Estimate', status: 'Added Scenario' });
+          if (!h.isSample) saveUserHomes(getUserHomes().map(x => x.id === h.id ? h : x));
+          renderReport();
+          showToast('Added "' + item + '" to scenario!');
+          return;
+        }
+
+        const del = t.closest('[data-delete-home]');
+        if (del) {
+          const id = del.dataset.deleteHome;
+          saveUserHomes(getUserHomes().filter(x => x.id !== id));
+          saveCompareIds(getCompareIds().filter(x => x !== id));
+          if (activeReportId === id) activeReportId = 'juniper';
+          renderSavedDrafts();
+          showToast('Deleted private listing');
+          return;
+        }
+
+        const chip = t.closest('.asst-chip');
+        if (chip) { sendAssistantQuestion(chip.textContent); return; }
+
+        if (t.id === 'empty-qa-btn') { openQuickAdd(); return; }
+      });
+
+      document.addEventListener('change', function (e) {
+        const t = e.target;
+        if (t.dataset.repToggle !== undefined) {
+          const h = getAllHomes()[activeReportId];
+          h.repairs[Number(t.dataset.repToggle)].enabled = t.checked;
+          if (!h.isSample) saveUserHomes(getUserHomes().map(x => x.id === h.id ? h : x));
+          renderReport();
+        } else if (t.dataset.repCost !== undefined) {
+          const h = getAllHomes()[activeReportId];
+          h.repairs[Number(t.dataset.repCost)].cost = Math.max(0, Number(t.value) || 0);
+          if (!h.isSample) saveUserHomes(getUserHomes().map(x => x.id === h.id ? h : x));
+          renderReport();
+        } else if (t.dataset.chkKey) {
+          checkedSet[t.dataset.chkKey] = t.checked;
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        const id = e.target.id;
+        if (id === 'cc-app') { candleOpts.appPct = Number(e.target.value) || 0; drawCandles(); }
+        else if (id === 'cc-yrs') { candleOpts.years = Math.min(10, Math.max(1, Number(e.target.value) || 5)); drawCandles(); }
+        else if (id === 'cc-buf') { candleOpts.extraRepair = Number(e.target.value) || 0; drawCandles(); }
+      });
+
+      // ==================== INITIALIZATION ====================
+      function openQuickAdd() {
+        setQaStep(1);
+        document.getElementById('qa-modal').classList.remove('hidden');
+      }
+      function setQaStep(n) {
+        document.getElementById('qa-step-1').classList.toggle('hidden', n !== 1);
+        document.getElementById('qa-step-2').classList.toggle('hidden', n !== 2);
+        document.getElementById('qa-pill-1').className = 'btn ' + (n === 1 ? 'btn-navy' : 'btn-soft');
+        document.getElementById('qa-pill-2').className = 'btn ' + (n === 2 ? 'btn-navy' : 'btn-soft');
+      }
+
+      function init() {
+        try {
+          const hp = localStorage.getItem('pp_v8_photo_hero');
+          if (hp) document.getElementById('img-hero').src = hp;
+        } catch (e) {}
+
+        document.getElementById('btn-back-home').onclick = () => switchPage('home');
+        document.getElementById('cmd-browse').onclick = () => document.getElementById('browse-section').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('cmd-quick-add').onclick = openQuickAdd;
+        document.getElementById('cmp-quick-add').onclick = openQuickAdd;
+
+        // Sync Hero Search with Browse Filter
+        document.getElementById('hero-search').oninput = function () {
+          document.getElementById('search-input').value = this.value;
+          renderBrowse();
+        };
+        document.getElementById('hero-search-go').onclick = () => {
+          document.getElementById('search-input').value = document.getElementById('hero-search').value;
+          renderBrowse();
+          document.getElementById('browse-section').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // Quick-Add Modal
+        document.getElementById('qa-close').onclick = () => document.getElementById('qa-modal').classList.add('hidden');
+        document.getElementById('qa-cancel').onclick = () => document.getElementById('qa-modal').classList.add('hidden');
+        document.getElementById('qa-pill-1').onclick = () => setQaStep(1);
+        document.getElementById('qa-pill-2').onclick = () => setQaStep(2);
+        document.getElementById('qa-next-2').onclick = () => setQaStep(2);
+        document.getElementById('qa-back-1').onclick = () => setQaStep(1);
+
+        document.getElementById('qa-copy-addr').onclick = function () {
+          const v = (document.getElementById('qa-name').value || '').trim();
+          if (!v) { showToast('Enter an address in Step 1 first.'); return; }
+          const ta = document.createElement('textarea');
+          ta.value = v + ', Midland, TX';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast('Copied "' + ta.value + '"!'); } catch (err) { showToast('Copy failed'); }
+          document.body.removeChild(ta);
+        };
+
+        document.getElementById('qa-form').onsubmit = function (e) {
+          e.preventDefault();
+          const name = document.getElementById('qa-name').value.trim();
+          const price = Number(document.getElementById('qa-price').value) || 0;
+          if (!name || price <= 0) { setQaStep(1); showToast('Enter a name/address and asking price.'); return; }
+          const h = createPrivateHome({
+            name, price,
+            type: document.getElementById('qa-type').value,
+            sqft: document.getElementById('qa-sqft').value,
+            quad: document.getElementById('qa-quad').value,
+            beds: document.getElementById('qa-beds').value,
+            baths: document.getElementById('qa-baths').value,
+            yearBuilt: document.getElementById('qa-year').value,
+            systems: document.getElementById('qa-systems').value,
+            repairs: document.getElementById('qa-repairs').value,
+            rent: document.getElementById('qa-rent').value,
+            flood: document.getElementById('qa-flood').value.trim(),
+            zoning: document.getElementById('qa-zoning').value.trim(),
+            safety: document.getElementById('qa-safety').value.trim(),
+            permits: document.getElementById('qa-permits').value.trim()
+          });
+          const list = getUserHomes(); list.unshift(h); saveUserHomes(list);
+          document.getElementById('qa-form').reset();
+          document.getElementById('qa-modal').classList.add('hidden');
+          activeReportId = h.id;
+          showToast('Saved "' + h.name + '" on the Midland map!');
+          switchPage('report');
+        };
+
+        document.getElementById('search-input').oninput = renderBrowse;
+        document.getElementById('max-price-select').onchange = renderBrowse;
+
+        // Map Zoom
+        const applyZoom = () => { document.getElementById('map-viewport').style.transform = 'scale(' + mapZoom + ')'; };
+        document.getElementById('map-zoom-in').onclick = () => { mapZoom = Math.min(1.8, +(mapZoom + 0.2).toFixed(1)); applyZoom(); };
+        document.getElementById('map-zoom-out').onclick = () => { mapZoom = Math.max(0.8, +(mapZoom - 0.2).toFixed(1)); applyZoom(); };
+        document.getElementById('map-zoom-reset').onclick = () => { mapZoom = 1; applyZoom(); };
+
+        // Report Controls
+        document.getElementById('report-select').onchange = function () { activeReportId = this.value; renderReport(); };
+        document.getElementById('report-cmp-btn').onclick = function () {
+          let ids = getCompareIds();
+          if (ids.indexOf(activeReportId) !== -1) ids = ids.filter(x => x !== activeReportId);
+          else if (ids.length < 3) ids.push(activeReportId);
+          else { showToast('Compare holds up to 3 homes.'); return; }
+          saveCompareIds(ids); renderReport();
+        };
+        document.getElementById('cobrand-check').onchange = function () {
+          document.getElementById('cobrand-banner').classList.toggle('hidden', !this.checked);
+        };
+        document.getElementById('cb-name-in').oninput = function () { document.getElementById('cb-name-out').textContent = this.value || 'Agent Name'; };
+        document.getElementById('cb-broker-in').oninput = function () { document.getElementById('cb-broker-out').textContent = this.value || 'Brokerage'; };
+
+        // Realtor Preview Live Sync
+        document.getElementById('rp-name').oninput = function () {
+          document.getElementById('rp-out-name').textContent = this.value || 'Agent Name';
+          document.getElementById('cb-name-in').value = this.value;
+          document.getElementById('cb-name-out').textContent = this.value;
+        };
+        document.getElementById('rp-broker').oninput = function () {
+          document.getElementById('rp-out-broker').textContent = this.value || 'Brokerage';
+          document.getElementById('cb-broker-in').value = this.value + ' • ' + document.getElementById('rp-contact').value;
+          document.getElementById('cb-broker-out').textContent = document.getElementById('cb-broker-in').value;
+        };
+        document.getElementById('rp-contact').oninput = function () {
+          document.getElementById('rp-out-contact').textContent = 'Questions? Contact ' + (this.value || '');
+        };
+        document.getElementById('btn-try-cobrand').onclick = function () {
+          document.getElementById('cobrand-check').checked = true;
+          document.getElementById('cobrand-banner').classList.remove('hidden');
+          switchPage('report');
+        };
+
+        // Calculators
+        document.getElementById('calc-tab-budget').onclick = function () {
+          document.getElementById('panel-budget').classList.remove('hidden');
+          document.getElementById('panel-invest').classList.add('hidden');
+          this.className = 'btn btn-navy';
+          document.getElementById('calc-tab-invest').className = 'btn btn-soft';
+        };
+        document.getElementById('calc-tab-invest').onclick = function () {
+          document.getElementById('panel-invest').classList.remove('hidden');
+          document.getElementById('panel-budget').classList.add('hidden');
+          this.className = 'btn btn-navy';
+          document.getElementById('calc-tab-budget').className = 'btn btn-soft';
+        };
+        document.getElementById('calc-load-prop').onchange = function () {
+          const h = getAllHomes()[this.value];
+          if (!h) return;
+          const rep = getRepairsTotal(h), cl = Math.round(h.price * 0.03);
+          document.getElementById('b-price').value = h.price;
+          document.getElementById('b-repairs').value = rep;
+          document.getElementById('b-close').value = cl;
+          document.getElementById('b-tax').value = Math.round((h.price * 0.018) / 12);
+          document.getElementById('b-ins').value = Math.round((h.price * 0.009) / 12);
+          document.getElementById('i-price').value = h.price;
+          document.getElementById('i-repairs').value = rep;
+          document.getElementById('i-close').value = cl;
+          document.getElementById('i-rent').value = h.rent;
+          calcBudget(); calcInvest();
+          showToast('Loaded ' + h.name + ' into calculators!');
+        };
+        document.querySelectorAll('#panel-budget input').forEach(el => { el.oninput = calcBudget; });
+        document.querySelectorAll('#panel-invest input').forEach(el => { el.oninput = calcInvest; });
+
+        // 3-Step List a Home Wizard
+        const updateListAuto = () => {
+          const p = Number(document.getElementById('lf-price').value) || 0;
+          const s = Number(document.getElementById('lf-sqft').value) || 0;
+          const y = Number(document.getElementById('lf-year').value) || 0;
+          document.getElementById('lf-ppsf').textContent = (p > 0 && s > 0) ? fmt(p / s) + '/sq ft' : '—';
+          document.getElementById('lf-age').textContent = y > 1800 ? Math.max(0, 2026 - y) + ' yrs' : '—';
+        };
+        ['lf-price', 'lf-sqft', 'lf-year'].forEach(id => { document.getElementById(id).oninput = updateListAuto; });
+        const goListStep = (n) => {
+          [1, 2, 3].forEach(k => {
+            document.getElementById('lstep-' + k).classList.toggle('hidden', k !== n);
+            document.getElementById('lpill-' + k).className = 'badge ' + (k === n ? 'badge-navy' : 'badge-slate');
+          });
+          if (n === 3) {
+            document.getElementById('lf-summary').innerHTML =
+              '<div><strong>Address:</strong> ' + (document.getElementById('lf-addr').value || '(Untitled)') + '</div>' +
+              '<div><strong>Price:</strong> ' + fmt(document.getElementById('lf-price').value) + ' • <strong>Type:</strong> ' + document.getElementById('lf-type').value + ' • <strong>Sq Ft Source:</strong> ' + document.getElementById('lf-sqft-src').value + '</div>' +
+              '<div><strong>Roof/HVAC:</strong> ' + (document.getElementById('lf-roof').value || 'N/A') + ' / ' + (document.getElementById('lf-hvac').value || 'N/A') + ' • <strong>Est. Repairs:</strong> ' + fmt(document.getElementById('lf-repairs').value) + '</div>';
+          }
+        };
+        document.getElementById('lf-next-2').onclick = () => goListStep(2);
+        document.getElementById('lf-back-1').onclick = () => goListStep(1);
+        document.getElementById('lf-next-3').onclick = () => goListStep(3);
+        document.getElementById('lf-back-2').onclick = () => goListStep(2);
+        document.getElementById('lf-submit').onclick = function () {
+          if (!document.getElementById('lf-auth').checked) { showToast('Check the authority box first.'); return; }
+          const name = document.getElementById('lf-addr').value.trim();
+          const price = Number(document.getElementById('lf-price').value) || 0;
+          if (!name || price <= 0) { goListStep(1); showToast('Enter an address and price in Step 1.'); return; }
+          const h = createPrivateHome({
+            name, price,
+            type: document.getElementById('lf-type').value,
+            beds: document.getElementById('lf-beds').value,
+            baths: document.getElementById('lf-baths').value,
+            sqft: document.getElementById('lf-sqft').value,
+            yearBuilt: document.getElementById('lf-year').value,
+            roofYear: document.getElementById('lf-roof').value,
+            hvacYear: document.getElementById('lf-hvac').value,
+            repairs: document.getElementById('lf-repairs').value,
+            rent: document.getElementById('lf-rent').value,
+            quad: 'Central'
+          });
+          const list = getUserHomes(); list.unshift(h); saveUserHomes(list);
+          activeReportId = h.id;
+          goListStep(1);
+          showToast('Saved private listing — opening Property Report!');
+          switchPage('report');
+        };
+
+        // Assistant Drawer
+        const closeAsst = () => {
+          document.getElementById('asst-backdrop').classList.add('hidden');
+          document.getElementById('asst-drawer').classList.add('hidden');
+        };
+        document.getElementById('asst-close').onclick = closeAsst;
+        document.getElementById('asst-backdrop').onclick = closeAsst;
+        document.getElementById('asst-form').onsubmit = function (e) {
+          e.preventDefault();
+          const inp = document.getElementById('asst-input');
+          const q = inp.value.trim();
+          inp.value = '';
+          sendAssistantQuestion(q);
+        };
+
+        // Photo Uploader
+        document.getElementById('photo-uploader').onchange = function (e) {
+          const file = e.target.files[0];
+          if (!file || !uploadTarget) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            memoryPhotos[uploadTarget] = reader.result;
+            try { localStorage.setItem('pp_v8_photo_' + uploadTarget, reader.result); } catch (err) {}
+            if (uploadTarget === 'hero') {
+              document.getElementById('img-hero').src = reader.result;
+            } else {
+              if (currentPage === 'home') renderBrowse();
+              if (currentPage === 'report') renderReport();
+            }
+            showToast('Photo updated!');
+          };
+          reader.readAsDataURL(file);
+        };
+
+        updateCompareBadges();
+        renderAssistantChips();
+        renderBrowse();
+        window.addEventListener('resize', () => { if (currentPage === 'report') drawCandles(); });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
